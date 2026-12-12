@@ -16,6 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Search, Plus, DollarSign } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { formatMoney } from '@/lib/utils';
 
 export default function MyPurchaseRequestsPage() {
   const { company, user: currentUser } = useAuth();
@@ -138,7 +139,7 @@ export default function MyPurchaseRequestsPage() {
     ...item,
     requestNumber: item.request_number || '-',
     description: item.title || '-',
-    amount: item.estimated_cost ? `$${item.estimated_cost.toFixed(2)}` : '-',
+    amount: item.estimated_cost ? formatMoney(item.estimated_cost, company?.currency) : '-',
     requestedDate: item.required_date ? format(new Date(item.required_date), 'MMM dd, yyyy') : '-',
     status: getStatusBadge(item.status),
   }));
@@ -259,7 +260,7 @@ export default function MyPurchaseRequestsPage() {
               </div>
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Total Spent</p>
-                <p className="text-2xl font-bold">{loading ? '—' : `$${totalSpent.toLocaleString()}`}</p>
+                <p className="text-2xl font-bold">{loading ? '—' : formatMoney(totalSpent, company?.currency)}</p>
               </div>
             </div>
           </CardContent>

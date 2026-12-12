@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Clipboard, Clock, CheckCircle, DollarSign, Plus, AlertTriangle } from 'lucide-react';
 import Link from 'next/link';
 import { format } from 'date-fns';
+import { endOfMonthTs } from '@/lib/utils';
 
 export default function PurchaseRequestsDashboardPage() {
   const { company } = useAuth();
@@ -35,7 +36,7 @@ export default function PurchaseRequestsDashboardPage() {
         .select('id', { count: 'exact', head: true })
         .eq('company_id', company.id)
         .gte('created_at', `${currentMonth}-01`)
-        .lte('created_at', `${currentMonth}-31`),
+        .lte('created_at', endOfMonthTs(currentMonth)),
       supabase
         .from('purchase_requests')
         .select('id', { count: 'exact', head: true })
@@ -51,7 +52,7 @@ export default function PurchaseRequestsDashboardPage() {
         .select('estimated_cost')
         .eq('company_id', company.id)
         .gte('created_at', `${currentMonth}-01`)
-        .lte('created_at', `${currentMonth}-31`),
+        .lte('created_at', endOfMonthTs(currentMonth)),
       supabase
         .from('purchase_requests')
         .select('id, title, priority, required_date, status')

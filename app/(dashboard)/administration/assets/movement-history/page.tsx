@@ -15,6 +15,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Search, Plus, MapPin, ArrowRight, Clock } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { endOfMonth } from '@/lib/utils';
 
 export default function AssetMovementHistoryPage() {
   const { company } = useAuth();
@@ -59,7 +60,7 @@ export default function AssetMovementHistoryPage() {
       .select('*, assets(name, asset_number)')
       .eq('company_id', company.id)
       .gte('movement_date', `${selectedMonth}-01`)
-      .lte('movement_date', `${selectedMonth}-31`);
+      .lte('movement_date', endOfMonth(selectedMonth));
 
     if (selectedAsset) query = query.eq('asset_id', selectedAsset);
 
@@ -100,9 +101,12 @@ export default function AssetMovementHistoryPage() {
     }
 
     // Keep the asset's own location field in sync with its latest movement.
-    await supabase.from('assets').update({ location: formTo.trim() }).eq('id', formAsset);
-
-    toast.success('Movement recorded');
+    const { error: syncError } = await supabase.from('assets').update({ location: formTo.trim() }).eq('id', formAsset);
+    if (syncError) {
+      toast.error('Movement recorded, but the asset location could not be updated. Please update it on the asset.');
+    } else {
+      toast.success('Movement recorded');
+    }
     setFormAsset(''); setFormFrom(''); setFormTo(''); setFormMovedBy(''); setFormReason(''); setFormNotes('');
     setFormDate(format(new Date(), 'yyyy-MM-dd'));
     setDialogOpen(false);

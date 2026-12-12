@@ -24,6 +24,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
 import { useRealtimeTable } from '@/lib/use-realtime-table';
+import { formatMoney } from '@/lib/utils';
 
 const vehicleSchema = z.object({
   vehicle_number: z.string().min(1, 'Required'),
@@ -475,7 +476,7 @@ export default function VehiclesPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KPICard title="Total Vehicles" value={vehicles.length} icon={<Car className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Active" value={active} icon={<Car className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
-        <KPICard title="Total Value" value={`$${totalValue.toFixed(2)}`} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Total Value" value={formatMoney(totalValue, company?.currency)} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
       </div>
 
       <DataTable

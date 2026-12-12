@@ -24,6 +24,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
 import { useRealtimeTable } from '@/lib/use-realtime-table';
+import { formatMoney } from '@/lib/utils';
 
 const utilitySchema = z.object({
   utility_type: z.enum(['electricity', 'water', 'gas', 'internet', 'other']),
@@ -230,7 +231,7 @@ export default function UtilitiesPage() {
       key: 'amount',
       header: 'Amount',
       sortable: true,
-      cell: (row) => <span className="text-sm">{row.amount ? `$${row.amount.toFixed(2)}` : '—'}</span>,
+      cell: (row) => <span className="text-sm">{row.amount ? formatMoney(row.amount, company?.currency) : '—'}</span>,
     },
     {
       key: 'due_date',

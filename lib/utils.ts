@@ -9,6 +9,24 @@ export function formatCurrency(amount: number, currency = 'USD', locale = 'en-US
   return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount);
 }
 
+/** Money in the company's own currency (Naira when none is set). */
+export function formatMoney(amount: number | null | undefined, currency?: string | null) {
+  const code = currency || 'NGN';
+  return formatCurrency(Number(amount ?? 0), code, code === 'NGN' ? 'en-NG' : 'en-US');
+}
+
+/** Last day of a 'YYYY-MM' month as 'YYYY-MM-DD' (for date columns). */
+export function endOfMonth(month: string) {
+  const [year, mon] = month.split('-').map(Number);
+  const last = new Date(Date.UTC(year, mon, 0)).getUTCDate();
+  return `${month}-${String(last).padStart(2, '0')}`;
+}
+
+/** End of the last day of a 'YYYY-MM' month (for timestamp columns such as created_at). */
+export function endOfMonthTs(month: string) {
+  return `${endOfMonth(month)}T23:59:59.999Z`;
+}
+
 export function formatDate(date: string | Date, options?: Intl.DateTimeFormatOptions) {
   const d = typeof date === 'string' ? new Date(date) : date;
   return d.toLocaleDateString('en-US', options ?? { year: 'numeric', month: 'short', day: 'numeric' });

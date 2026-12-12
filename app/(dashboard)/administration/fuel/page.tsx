@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Fuel, Car, TrendingUp, TrendingDown, DollarSign, Plus, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import Link from 'next/link';
 import { format, subMonths } from 'date-fns';
+import { endOfMonth } from '@/lib/utils';
 
 export default function FuelDashboardPage() {
   const { company } = useAuth();
@@ -44,13 +45,13 @@ export default function FuelDashboardPage() {
         .select('cost, fuel_quantity, fuel_date')
         .eq('company_id', company.id)
         .gte('fuel_date', `${currentMonth}-01`)
-        .lte('fuel_date', `${currentMonth}-31`),
+        .lte('fuel_date', endOfMonth(currentMonth)),
       supabase
         .from('fuel_records')
         .select('cost, fuel_quantity')
         .eq('company_id', company.id)
         .gte('fuel_date', `${previousMonth}-01`)
-        .lte('fuel_date', `${previousMonth}-31`),
+        .lte('fuel_date', endOfMonth(previousMonth)),
       supabase
         .from('vehicles')
         .select('*', { count: 'exact', head: true })

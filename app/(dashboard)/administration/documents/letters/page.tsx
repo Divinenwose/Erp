@@ -101,7 +101,7 @@ export default function LettersPage() {
       subject: data.subject,
       letter_date: data.letter_date || null,
       reference_number: data.reference_number,
-      branch_id: data.branch_id,
+      branch_id: data.branch_id || null,
       notes: data.notes,
     };
 

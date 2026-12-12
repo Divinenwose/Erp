@@ -136,11 +136,16 @@ export default function ApprovalWorkflowsPage() {
     }
 
     if (selectedWorkflow) {
-      await supabase.from('approval_workflow_stages').insert({
+      const { error: linkError } = await supabase.from('approval_workflow_stages').insert({
         workflow_id: selectedWorkflow.id,
         stage_id: data.id,
         stage_order: stageOrder,
       });
+      if (linkError) {
+        await supabase.from('approval_stages').delete().eq('id', data.id);
+        toast.error('Failed to add the stage to this workflow');
+        return;
+      }
     }
 
     setStageName('');
@@ -153,12 +158,20 @@ export default function ApprovalWorkflowsPage() {
   };
 
   const deleteWorkflow = async (id: string) => {
-    await supabase.from('approval_workflows').delete().eq('id', id);
+    const { error } = await supabase.from('approval_workflows').delete().eq('id', id);
+    if (error) {
+      toast.error('Failed to delete the workflow');
+      return;
+    }
     loadWorkflows();
   };
 
   const deleteStage = async (id: string) => {
-    await supabase.from('approval_stages').delete().eq('id', id);
+    const { error } = await supabase.from('approval_stages').delete().eq('id', id);
+    if (error) {
+      toast.error('Failed to delete the stage');
+      return;
+    }
     loadStages();
   };
 

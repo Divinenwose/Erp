@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
-import { formatDate, formatCurrency } from '@/lib/utils';
+import { formatDate, formatCurrency, endOfMonthTs } from '@/lib/utils';
 import PageHeader from '@/components/common/PageHeader';
 import ExcelExportButton from '@/components/common/ExcelExportButton';
 import KPICard from '@/components/common/KPICard';
@@ -33,7 +33,7 @@ export default function PurchasesReportPage() {
       .select('*, employees:requested_by(first_name, last_name), departments(name)')
       .eq('company_id', company.id)
       .gte('created_at', `${selectedMonth}-01`)
-      .lte('created_at', `${selectedMonth}-31`)
+      .lte('created_at', endOfMonthTs(selectedMonth))
       .order('created_at', { ascending: false });
     setRequests(data ?? []);
     setLoading(false);

@@ -123,7 +123,13 @@ export default function WorkspaceInspectionPage() {
       item_name: item,
       status: checkedItems[index] ? 'pass' : 'fail',
     }));
-    await supabase.from('inspection_checklist_items').insert(checklistRows);
+    const { error: checklistError } = await supabase.from('inspection_checklist_items').insert(checklistRows);
+    if (checklistError) {
+      await supabase.from('office_inspections').delete().eq('id', inspection.id);
+      toast.error('Failed to save the checklist, so the inspection was not recorded. Please try again.');
+      setSubmitting(false);
+      return;
+    }
 
     toast.success('Inspection recorded');
     setFormBranch(''); setFindings(''); setCheckedItems({});

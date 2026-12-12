@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label';
 import { Search, Plus } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { formatMoney, endOfMonth } from '@/lib/utils';
 
 export default function FuelRecordsPage() {
   const { company } = useAuth();
@@ -71,7 +72,7 @@ export default function FuelRecordsPage() {
       .select('*, profiles(first_name, last_name)')
       .eq('company_id', company.id)
       .gte('fuel_date', `${selectedMonth}-01`)
-      .lte('fuel_date', `${selectedMonth}-31`);
+      .lte('fuel_date', endOfMonth(selectedMonth));
 
     if (selectedVehicle) {
       query = query.eq('vehicle_id', selectedVehicle);
@@ -175,7 +176,7 @@ export default function FuelRecordsPage() {
     vehicle: vehiclePlate(item.vehicle_id),
     driver: item.profiles ? `${item.profiles.first_name} ${item.profiles.last_name}` : '-',
     quantity: item.fuel_quantity,
-    cost: `$${(item.cost || 0).toFixed(2)}`,
+    cost: formatMoney((item.cost || 0), company?.currency),
     odometer: item.odometer_reading || '-',
     station: item.fuel_station || '-',
     actions: (

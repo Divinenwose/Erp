@@ -15,6 +15,7 @@ import { format, subMonths } from 'date-fns';
 import Link from 'next/link';
 import { exportExcel } from '@/lib/excel-export';
 import { toast } from 'sonner';
+import { endOfMonth, endOfMonthTs } from '@/lib/utils';
 
 export default function AdministrationReportsPage() {
   const { company } = useAuth();
@@ -123,8 +124,8 @@ export default function AdministrationReportsPage() {
     const [employeesResult, assetsResult, spendResult, attendanceResult, approvalsResult] = await Promise.all([
       supabase.from('profiles').select('id', { count: 'exact', head: true }).eq('company_id', company.id),
       supabase.from('assets').select('id', { count: 'exact', head: true }).eq('company_id', company.id),
-      supabase.from('purchase_requests').select('estimated_cost').eq('company_id', company.id).gte('created_at', `${selectedMonth}-01`).lte('created_at', `${selectedMonth}-31`),
-      supabase.from('attendance_records').select('status').eq('company_id', company.id).gte('attendance_date', `${selectedMonth}-01`).lte('attendance_date', `${selectedMonth}-31`),
+      supabase.from('purchase_requests').select('estimated_cost').eq('company_id', company.id).gte('created_at', `${selectedMonth}-01`).lte('created_at', endOfMonthTs(selectedMonth)),
+      supabase.from('attendance_records').select('status').eq('company_id', company.id).gte('attendance_date', `${selectedMonth}-01`).lte('attendance_date', endOfMonth(selectedMonth)),
       supabase.from('request_approvals').select('id', { count: 'exact', head: true }).eq('company_id', company.id).eq('status', 'pending'),
     ]);
 
@@ -146,15 +147,15 @@ export default function AdministrationReportsPage() {
     if (!company?.id) return;
     const { data } = await supabase
       .from('attendance_records')
-      .select('*, profiles(first_name, last_name), departments(name), branches(name)')
+      .select('*, employees(first_name, last_name), departments(name), branches(name)')
       .eq('company_id', company.id)
       .gte('attendance_date', `${selectedMonth}-01`)
-      .lte('attendance_date', `${selectedMonth}-31`);
+      .lte('attendance_date', endOfMonth(selectedMonth));
 
     const headers = ['Date', 'Employee', 'Department', 'Branch', 'Status', 'Clock In', 'Clock Out', 'Working Hours'];
     const rows = (data || []).map(r => [
       r.attendance_date,
-      r.profiles ? `${r.profiles.first_name} ${r.profiles.last_name}` : '',
+      r.employees ? `${r.employees.first_name} ${r.employees.last_name}` : '',
       r.departments?.name || '',
       r.branches?.name || '',
       r.status,
@@ -215,7 +216,7 @@ export default function AdministrationReportsPage() {
       .select('*, employees:requested_by(first_name, last_name), departments(name)')
       .eq('company_id', company.id)
       .gte('created_at', `${selectedMonth}-01`)
-      .lte('created_at', `${selectedMonth}-31`);
+      .lte('created_at', endOfMonthTs(selectedMonth));
 
     const headers = ['Request #', 'Title', 'Requester', 'Department', 'Amount', 'Status', 'Required Date'];
     const rows = (data || []).map(r => [
@@ -245,17 +246,17 @@ export default function AdministrationReportsPage() {
     if (!company?.id) return;
     const result = kind === 'attendance'
       ? await supabase.from('attendance_records')
-        .select('*, profiles(first_name, last_name), departments(name), branches(name)')
+        .select('*, employees(first_name, last_name), departments(name), branches(name)')
         .eq('company_id', company.id)
         .gte('attendance_date', `${selectedMonth}-01`)
-        .lte('attendance_date', `${selectedMonth}-31`)
+        .lte('attendance_date', endOfMonth(selectedMonth))
       : kind === 'assets'
         ? await supabase.from('assets').select('*, departments(name), branches(name)').eq('company_id', company.id)
         : await supabase.from('purchase_requests')
           .select('*, employees:requested_by(first_name, last_name), departments(name)')
           .eq('company_id', company.id)
           .gte('created_at', `${selectedMonth}-01`)
-          .lte('created_at', `${selectedMonth}-31`);
+          .lte('created_at', endOfMonthTs(selectedMonth));
     if (result.error) {
       toast.error(`Could not export the ${kind} report`);
       return;

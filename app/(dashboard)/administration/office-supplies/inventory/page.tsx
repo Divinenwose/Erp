@@ -24,6 +24,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
 import { useRealtimeTable } from '@/lib/use-realtime-table';
+import { formatMoney } from '@/lib/utils';
 
 const inventorySchema = z.object({
   name: z.string().min(1, 'Required'),
@@ -104,7 +105,7 @@ export default function InventoryPage() {
       min_stock_level: data.min_stock_level ? parseInt(data.min_stock_level) : null,
       unit_cost: data.unit_cost ? parseFloat(data.unit_cost) : null,
       location: data.location,
-      branch_id: data.branch_id,
+      branch_id: data.branch_id || null,
       notes: data.notes,
     };
 
@@ -441,7 +442,7 @@ export default function InventoryPage() {
         <KPICard title="Total Items" value={inventory.length} icon={<Package className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="In Stock" value={inStock} icon={<Package className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
         <KPICard title="Low Stock" value={lowStock} icon={<AlertTriangle className="h-4 w-4 text-orange-600" />} iconBg="bg-orange-50 dark:bg-orange-950/50" loading={loading} />
-        <KPICard title="Total Value" value={`$${totalValue.toFixed(2)}`} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Total Value" value={formatMoney(totalValue, company?.currency)} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
       </div>
 
       <DataTable

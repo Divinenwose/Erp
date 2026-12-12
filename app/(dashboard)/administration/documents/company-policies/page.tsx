@@ -102,8 +102,8 @@ export default function CompanyPoliciesPage() {
       effective_date: data.effective_date || null,
       expiry_date: data.expiry_date || null,
       version: data.version,
-      approved_by: data.approved_by,
-      branch_id: data.branch_id,
+      approved_by: data.approved_by || null,
+      branch_id: data.branch_id || null,
       notes: data.notes,
     };
 

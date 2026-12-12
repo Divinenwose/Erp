@@ -127,12 +127,12 @@ export default function EmployeeProfilePage() {
       setLeaveRequests(data ?? []);
     }
 
-    if (canAttendance && empData?.user_id) {
+    if (canAttendance && empData?.id) {
       const thirtyDaysAgo = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
       const { data } = await supabase
         .from('attendance_records')
         .select('status')
-        .eq('employee_id', empData.user_id)
+        .eq('employee_id', empData.id)
         .eq('company_id', company.id)
         .gte('attendance_date', thirtyDaysAgo);
       const rows = data ?? [];

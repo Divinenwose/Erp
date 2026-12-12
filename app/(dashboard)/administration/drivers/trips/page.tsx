@@ -16,6 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Search, Plus, Car, MapPin, TrendingUp } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { endOfMonth } from '@/lib/utils';
 
 export default function DriverTripsPage() {
   const { company } = useAuth();
@@ -67,7 +68,7 @@ export default function DriverTripsPage() {
       .select('*, drivers(profiles(first_name, last_name))')
       .eq('company_id', company.id)
       .gte('trip_date', `${selectedMonth}-01`)
-      .lte('trip_date', `${selectedMonth}-31`);
+      .lte('trip_date', endOfMonth(selectedMonth));
 
     if (selectedDriver) query = query.eq('driver_id', selectedDriver);
     if (selectedVehicle) query = query.eq('vehicle_id', selectedVehicle);

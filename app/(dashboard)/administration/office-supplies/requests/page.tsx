@@ -61,7 +61,7 @@ export default function RequestsPage() {
     const [reqRes, branchRes, userRes] = await Promise.all([
       supabase
         .from('office_supplies_requests')
-        .select('*, branches(name), requested_by_profile:profiles!supply_requests_requested_by_fkey(first_name, last_name), approved_by_profile:profiles!supply_requests_approved_by_fkey(first_name, last_name)')
+        .select('*, branches(name), requested_by_profile:profiles!office_supplies_requests_requested_by_fkey(first_name, last_name), approved_by_profile:profiles!office_supplies_requests_approved_by_fkey(first_name, last_name)')
         .eq('company_id', company.id)
         .order('requested_date', { ascending: false }),
       supabase.from('branches').select('*').eq('company_id', company.id),
@@ -102,9 +102,9 @@ export default function RequestsPage() {
       quantity: parseInt(data.quantity),
       unit: data.unit,
       priority: data.priority,
-      requested_by: data.requested_by,
+      requested_by: data.requested_by || null,
       reason: data.reason,
-      branch_id: data.branch_id,
+      branch_id: data.branch_id || null,
       notes: data.notes,
     };
 

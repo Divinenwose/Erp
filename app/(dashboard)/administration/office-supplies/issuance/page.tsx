@@ -60,7 +60,7 @@ export default function IssuancePage() {
     const [issRes, branchRes, userRes] = await Promise.all([
       supabase
         .from('office_supplies_issuance')
-        .select('*, branches(name), issued_to_profile(first_name, last_name), issued_by_profile(first_name, last_name)')
+        .select('*, branches(name), issued_to_profile:profiles!office_supplies_issuance_issued_to_fkey(first_name, last_name), issued_by_profile:profiles!office_supplies_issuance_issued_by_fkey(first_name, last_name)')
         .eq('company_id', company.id)
         .order('issued_date', { ascending: false }),
       supabase.from('branches').select('*').eq('company_id', company.id),
@@ -99,8 +99,8 @@ export default function IssuancePage() {
       category: data.category,
       quantity: parseInt(data.quantity),
       unit: data.unit,
-      issued_to: data.issued_to,
-      branch_id: data.branch_id,
+      issued_to: data.issued_to || null,
+      branch_id: data.branch_id || null,
       purpose: data.purpose,
       notes: data.notes,
     };

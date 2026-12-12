@@ -33,7 +33,7 @@ export default function AttendancePage() {
   const loadData = async () => {
     if (!company?.id) return;
     const [attRes, empRes] = await Promise.all([
-      supabase.from('attendance').select('*, employees(first_name, last_name, job_title)').eq('company_id', company.id).order('date', { ascending: false }).order('check_in', { ascending: false }).limit(100),
+      supabase.from('attendance_records').select('*, employees(first_name, last_name, job_title)').eq('company_id', company.id).order('attendance_date', { ascending: false }).order('clock_in_time', { ascending: false }).limit(100),
       supabase.from('employees').select('id, first_name, last_name').eq('company_id', company.id).eq('employment_status', 'active'),
     ]);
     setRecords(attRes.data ?? []);
@@ -49,21 +49,21 @@ export default function AttendancePage() {
     const now = new Date().toISOString();
 
     if (clockMode === 'in') {
-      const existing = records.find(r => r.employee_id === selectedEmployee && r.date === today && r.check_in && !r.check_out);
-      if (existing) { toast.error('Employee already checked in today'); setSubmitting(false); return; }
-      const { error } = await supabase.from('attendance').insert({
-        company_id: company.id, employee_id: selectedEmployee, date: today, check_in: now, status: 'present', notes,
+      const existing = records.find(r => r.employee_id === selectedEmployee && r.attendance_date === today);
+      if (existing) { toast.error(existing.clock_out_time ? 'Attendance for this employee is already complete today' : 'Employee already checked in today'); setSubmitting(false); return; }
+      const { error } = await supabase.from('attendance_records').insert({
+        company_id: company.id, employee_id: selectedEmployee, attendance_date: today, clock_in_time: now, status: 'present', notes,
       });
-      if (error) { toast.error('Failed to clock in'); setSubmitting(false); return; }
+      if (error) { toast.error(error.code === '23505' ? 'Attendance for this employee already exists today' : `Failed to clock in: ${error.message}`); setSubmitting(false); return; }
       toast.success('Clock in recorded');
     } else {
-      const existing = records.find(r => r.employee_id === selectedEmployee && r.date === today && r.check_in && !r.check_out);
+      const existing = records.find(r => r.employee_id === selectedEmployee && r.attendance_date === today && r.clock_in_time && !r.clock_out_time);
       if (!existing) { toast.error('No active clock-in found for today'); setSubmitting(false); return; }
-      const checkInTime = new Date(existing.check_in);
+      const checkInTime = new Date(existing.clock_in_time);
       const checkOutTime = new Date(now);
       const workHours = Math.round(((checkOutTime.getTime() - checkInTime.getTime()) / (1000 * 60 * 60)) * 10) / 10;
-      const { error } = await supabase.from('attendance').update({ check_out: now, work_hours: workHours }).eq('id', existing.id);
-      if (error) { toast.error('Failed to clock out'); setSubmitting(false); return; }
+      const { error } = await supabase.from('attendance_records').update({ clock_out_time: now, working_hours: workHours }).eq('id', existing.id);
+      if (error) { toast.error(`Failed to clock out: ${error.message}`); setSubmitting(false); return; }
       toast.success(`Clocked out. ${workHours}h worked`);
     }
 
@@ -72,11 +72,11 @@ export default function AttendancePage() {
     loadData();
   };
 
-  const todayRecords = records.filter(r => r.date === today);
-  const presentToday = todayRecords.filter(r => r.status === 'present' || r.check_in).length;
-  const totalHoursToday = todayRecords.reduce((a, r) => a + (r.work_hours ?? 0), 0);
-  const avgHours = records.length > 0 ? (records.reduce((a, r) => a + (r.work_hours ?? 0), 0) / records.filter(r => r.work_hours).length || 0) : 0;
-  const currentlyIn = records.filter(r => r.date === today && r.check_in && !r.check_out).length;
+  const todayRecords = records.filter(r => r.attendance_date === today);
+  const presentToday = todayRecords.filter(r => r.status === 'present' || r.clock_in_time).length;
+  const totalHoursToday = todayRecords.reduce((a, r) => a + (r.working_hours ?? 0), 0);
+  const avgHours = records.length > 0 ? (records.reduce((a, r) => a + (r.working_hours ?? 0), 0) / records.filter(r => r.working_hours).length || 0) : 0;
+  const currentlyIn = records.filter(r => r.attendance_date === today && r.clock_in_time && !r.clock_out_time).length;
 
   const formatTime = (ts: string) => {
     if (!ts) return '—';
@@ -93,10 +93,10 @@ export default function AttendancePage() {
         </div>
       ),
     },
-    { key: 'date', header: 'Date', sortable: true, cell: (row: any) => <span className="text-sm">{formatDate(row.date)}</span> },
-    { key: 'check_in', header: 'Check In', cell: (row: any) => <span className={cn('text-sm font-medium', row.check_in ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-400')}>{formatTime(row.check_in)}</span> },
-    { key: 'check_out', header: 'Check Out', cell: (row: any) => <span className={cn('text-sm font-medium', row.check_out ? 'text-red-600 dark:text-red-400' : 'text-gray-400')}>{formatTime(row.check_out)}</span> },
-    { key: 'work_hours', header: 'Hours', sortable: true, cell: (row: any) => <span className="text-sm font-semibold">{row.work_hours ? `${row.work_hours}h` : row.check_in && !row.check_out ? <span className="text-blue-500 animate-pulse">In progress</span> : '—'}</span> },
+    { key: 'attendance_date', header: 'Date', sortable: true, cell: (row: any) => <span className="text-sm">{formatDate(row.attendance_date)}</span> },
+    { key: 'clock_in_time', header: 'Check In', cell: (row: any) => <span className={cn('text-sm font-medium', row.clock_in_time ? 'text-emerald-600 dark:text-emerald-400' : 'text-gray-400')}>{formatTime(row.clock_in_time)}</span> },
+    { key: 'clock_out_time', header: 'Check Out', cell: (row: any) => <span className={cn('text-sm font-medium', row.clock_out_time ? 'text-red-600 dark:text-red-400' : 'text-gray-400')}>{formatTime(row.clock_out_time)}</span> },
+    { key: 'working_hours', header: 'Hours', sortable: true, cell: (row: any) => <span className="text-sm font-semibold">{row.working_hours ? `${row.working_hours}h` : row.clock_in_time && !row.clock_out_time ? <span className="text-blue-500 animate-pulse">In progress</span> : '—'}</span> },
     { key: 'status', header: 'Status', cell: (row: any) => <StatusBadge status={row.status ?? 'present'} /> },
   ];
 
@@ -145,9 +145,9 @@ export default function AttendancePage() {
                     <span>Current time: <strong>{new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</strong></span>
                   </div>
                   {clockMode === 'out' && (() => {
-                    const existing = records.find(r => r.employee_id === selectedEmployee && r.date === today && r.check_in && !r.check_out);
+                    const existing = records.find(r => r.employee_id === selectedEmployee && r.attendance_date === today && r.clock_in_time && !r.clock_out_time);
                     return existing ? (
-                      <p className="text-xs text-blue-500 mt-1">Clocked in at: {formatTime(existing.check_in)}</p>
+                      <p className="text-xs text-blue-500 mt-1">Clocked in at: {formatTime(existing.clock_in_time)}</p>
                     ) : (
                       <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">No active clock-in found for today.</p>
                     );

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
-import { formatDate, formatCurrency } from '@/lib/utils';
+import { formatDate, formatCurrency, endOfMonth } from '@/lib/utils';
 import PageHeader from '@/components/common/PageHeader';
 import ExcelExportButton from '@/components/common/ExcelExportButton';
 import KPICard from '@/components/common/KPICard';
@@ -32,7 +32,7 @@ export default function FuelReportPage() {
       .select('*, profiles:driver_id(first_name, last_name), branches(name)')
       .eq('company_id', company.id)
       .gte('fuel_date', `${selectedMonth}-01`)
-      .lte('fuel_date', `${selectedMonth}-31`)
+      .lte('fuel_date', endOfMonth(selectedMonth))
       .order('fuel_date', { ascending: false });
     setRecords(data ?? []);
     setLoading(false);

@@ -24,6 +24,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
 import { useRealtimeTable } from '@/lib/use-realtime-table';
+import { formatMoney } from '@/lib/utils';
 
 const maintenanceSchema = z.object({
   asset_type: z.enum(['furniture', 'equipment', 'vehicle']),
@@ -498,7 +499,7 @@ export default function AssetMaintenancePage() {
         <KPICard title="Total Records" value={maintenance.length} icon={<Wrench className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Scheduled" value={scheduled} icon={<Calendar className="h-4 w-4 text-orange-600" />} iconBg="bg-orange-50 dark:bg-orange-950/50" loading={loading} />
         <KPICard title="Completed" value={completed} icon={<Wrench className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
-        <KPICard title="Total Cost" value={`$${totalCost.toFixed(2)}`} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Total Cost" value={formatMoney(totalCost, company?.currency)} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
       </div>
 
       <DataTable

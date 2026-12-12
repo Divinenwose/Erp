@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Search, Clock, AlertTriangle, CheckCircle, XCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { formatMoney } from '@/lib/utils';
 
 export default function PendingPurchaseRequestsPage() {
   const { company, user: currentUser } = useAuth();
@@ -109,7 +110,7 @@ export default function PendingPurchaseRequestsPage() {
     requester: item.employees ? `${item.employees.first_name} ${item.employees.last_name}` : '-',
     department: item.departments?.name || '-',
     description: item.title || '-',
-    amount: item.estimated_cost ? `$${item.estimated_cost.toFixed(2)}` : '-',
+    amount: item.estimated_cost ? formatMoney(item.estimated_cost, company?.currency) : '-',
     urgency: getPriorityBadge(item.priority),
     requestedDate: item.required_date ? format(new Date(item.required_date), 'MMM dd, yyyy') : '-',
     actions: (
@@ -173,7 +174,7 @@ export default function PendingPurchaseRequestsPage() {
               </div>
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Total Value</p>
-                <p className="text-2xl font-bold">{loading ? '—' : `$${totalValue.toLocaleString()}`}</p>
+                <p className="text-2xl font-bold">{loading ? '—' : formatMoney(totalValue, company?.currency)}</p>
               </div>
             </div>
           </CardContent>

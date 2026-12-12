@@ -7,7 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
 import { logAuditEvent } from '@/lib/audit';
 import { exportExcel } from '@/lib/excel-export';
-import { formatCurrency, formatDate } from '@/lib/utils';
+import { formatMoney, formatDate } from '@/lib/utils';
 import PageHeader from '@/components/common/PageHeader';
 import KPICard from '@/components/common/KPICard';
 import StatusBadge from '@/components/common/StatusBadge';
@@ -55,7 +55,6 @@ type PayrollItem = {
   } | null;
 };
 
-const naira = (value: number | null | undefined) => formatCurrency(Number(value ?? 0), 'NGN', 'en-NG');
 const amount = (value: string) => Math.max(0, Number(value) || 0);
 
 function isoDate(date: Date) {
@@ -84,6 +83,7 @@ function runLabel(run: PayrollRun) {
 
 export default function PayrollPage() {
   const { company, user, can } = useAuth();
+  const money = (value: number | null | undefined) => formatMoney(value, company?.currency);
   const canManage = can('hr.payroll', 'manage');
   const canApprove = can('hr.payroll', 'approve');
 
@@ -347,7 +347,7 @@ export default function PayrollPage() {
     if (!selectedRun) return;
     const name = item.employees ? `${item.employees.first_name} ${item.employees.last_name}` : 'Employee';
     const row = (label: string, value: number, strong = false) =>
-      `<tr${strong ? ' class="strong"' : ''}><td>${escapeHtml(label)}</td><td class="num">${escapeHtml(naira(value))}</td></tr>`;
+      `<tr${strong ? ' class="strong"' : ''}><td>${escapeHtml(label)}</td><td class="num">${escapeHtml(money(value))}</td></tr>`;
     const html = `<!doctype html><html><head><meta charset="utf-8"><title>Payslip - ${escapeHtml(name)}</title>
 <style>
   body{font-family:Arial,Helvetica,sans-serif;color:#111;max-width:640px;margin:32px auto;padding:0 16px}
@@ -395,9 +395,9 @@ ${item.notes ? `<h2>Notes</h2><p class="muted">${escapeHtml(item.notes)}</p>` : 
       </PageHeader>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <KPICard title="Gross Pay" value={naira(selectedRun?.total_gross)} icon={<Banknote className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
-        <KPICard title="Deductions & Tax" value={naira(selectedRun?.total_deductions)} icon={<Wallet className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
-        <KPICard title="Net Pay" value={naira(selectedRun?.total_net)} icon={<CheckCircle2 className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
+        <KPICard title="Gross Pay" value={money(selectedRun?.total_gross)} icon={<Banknote className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Deductions & Tax" value={money(selectedRun?.total_deductions)} icon={<Wallet className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
+        <KPICard title="Net Pay" value={money(selectedRun?.total_net)} icon={<CheckCircle2 className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
         <KPICard title="Employees" value={headcount} icon={<Users className="h-4 w-4 text-violet-600" />} iconBg="bg-violet-50 dark:bg-violet-950/50" loading={loading} />
       </div>
 
@@ -477,12 +477,12 @@ ${item.notes ? `<h2>Notes</h2><p class="muted">${escapeHtml(item.notes)}</p>` : 
                       <div className="text-xs text-gray-500">{item.employees?.job_title ?? ''}</div>
                     </td>
                     <td className="px-4 py-3">{item.employees?.departments?.name ?? '—'}</td>
-                    <td className="px-4 py-3 text-right">{naira(item.basic_salary)}</td>
-                    <td className="px-4 py-3 text-right">{naira(item.allowances)}</td>
-                    <td className="px-4 py-3 text-right">{naira(item.bonuses)}</td>
-                    <td className="px-4 py-3 text-right">{naira(item.deductions)}</td>
-                    <td className="px-4 py-3 text-right">{naira(item.tax)}</td>
-                    <td className="px-4 py-3 text-right font-semibold">{naira(item.net_salary)}</td>
+                    <td className="px-4 py-3 text-right">{money(item.basic_salary)}</td>
+                    <td className="px-4 py-3 text-right">{money(item.allowances)}</td>
+                    <td className="px-4 py-3 text-right">{money(item.bonuses)}</td>
+                    <td className="px-4 py-3 text-right">{money(item.deductions)}</td>
+                    <td className="px-4 py-3 text-right">{money(item.tax)}</td>
+                    <td className="px-4 py-3 text-right font-semibold">{money(item.net_salary)}</td>
                     <td className="px-4 py-3"><StatusBadge status={item.status ?? 'pending'} /></td>
                     <td className="px-4 py-3">
                       <div className="flex justify-end gap-1">
@@ -536,7 +536,7 @@ ${item.notes ? `<h2>Notes</h2><p class="muted">${escapeHtml(item.notes)}</p>` : 
           </DialogHeader>
           {editing && (
             <div className="space-y-4">
-              <p className="text-sm text-gray-600">Basic salary: <span className="font-semibold">{naira(editing.basic_salary)}</span></p>
+              <p className="text-sm text-gray-600">Basic salary: <span className="font-semibold">{money(editing.basic_salary)}</span></p>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2"><Label>Allowances (₦)</Label><Input type="number" min="0" step="0.01" value={form.allowances} onChange={e => setForm(f => ({ ...f, allowances: e.target.value }))} /></div>
                 <div className="space-y-2"><Label>Bonuses (₦)</Label><Input type="number" min="0" step="0.01" value={form.bonuses} onChange={e => setForm(f => ({ ...f, bonuses: e.target.value }))} /></div>
@@ -544,7 +544,7 @@ ${item.notes ? `<h2>Notes</h2><p class="muted">${escapeHtml(item.notes)}</p>` : 
                 <div className="space-y-2"><Label>Tax (₦)</Label><Input type="number" min="0" step="0.01" value={form.tax} onChange={e => setForm(f => ({ ...f, tax: e.target.value }))} /></div>
               </div>
               <div className="space-y-2"><Label>Notes (optional)</Label><Textarea value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))} /></div>
-              <p className={`text-sm font-semibold ${previewNet < 0 ? 'text-red-600' : ''}`}>Net pay: {naira(previewNet)}</p>
+              <p className={`text-sm font-semibold ${previewNet < 0 ? 'text-red-600' : ''}`}>Net pay: {money(previewNet)}</p>
             </div>
           )}
           <DialogFooter>

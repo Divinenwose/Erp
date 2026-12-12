@@ -24,7 +24,8 @@ const AFRICAN_COUNTRY_CODES = new Set([
 ]);
 
 export default function CompanySettingsPage() {
-  const { company, refreshProfile } = useAuth();
+  const { company, refreshProfile, isSuperAdmin } = useAuth();
+  const canChangeCurrency = isSuperAdmin();
   const [saving, setSaving] = useState(false);
   const [logoUploading, setLogoUploading] = useState(false);
   const [logoUrl, setLogoUrl] = useState('');
@@ -124,7 +125,9 @@ export default function CompanySettingsPage() {
   const onSubmit = async (data: any) => {
     if (!company?.id) return;
     setSaving(true);
-    const { error } = await supabase.from('companies').update({ ...data, updated_at: new Date().toISOString() }).eq('id', company.id);
+    const { currency, ...rest } = data;
+    const payload = canChangeCurrency ? data : rest;
+    const { error } = await supabase.from('companies').update({ ...payload, updated_at: new Date().toISOString() }).eq('id', company.id);
     if (error) { toast.error('Failed to save changes'); } else { toast.success('Company settings saved'); await refreshProfile(); }
     setSaving(false);
   };
@@ -263,7 +266,7 @@ export default function CompanySettingsPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label>Default Currency</Label>
-                  <select className="mt-1 w-full border border-gray-200 dark:border-gray-700 rounded-md px-3 py-2 text-sm bg-white dark:bg-gray-950" {...register('currency')}>
+                  <select disabled={!canChangeCurrency} className="mt-1 disabled:opacity-60 disabled:cursor-not-allowed w-full border border-gray-200 dark:border-gray-700 rounded-md px-3 py-2 text-sm bg-white dark:bg-gray-950" {...register('currency')}>
                     <option value="NGN">NGN - Nigerian Naira</option>
                     <option value="USD">USD - US Dollar</option>
                     <option value="EUR">EUR - Euro</option>

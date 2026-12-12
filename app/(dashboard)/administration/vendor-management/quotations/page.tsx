@@ -14,7 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Search, Plus, DollarSign, CheckCircle, Clock } from 'lucide-react';
+import { Search, Plus, Banknote, CheckCircle, Clock } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { formatMoney } from '@/lib/utils';
@@ -289,7 +289,7 @@ export default function VendorQuotationsPage() {
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
-                <DollarSign className="h-5 w-5 text-blue-600" />
+                <Banknote className="h-5 w-5 text-blue-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Approved Value</p>

@@ -31,7 +31,7 @@ const payableSchema = z.object({
   invoice_date: z.string().min(1, 'Required'),
   due_date: z.string().min(1, 'Required'),
   amount: z.coerce.number().min(0.01, 'Amount must be greater than 0'),
-  currency: z.string().default('USD'),
+  currency: z.string().default('NGN'),
   description: z.string().optional(),
   notes: z.string().optional(),
 });
@@ -49,7 +49,7 @@ export default function PayablesPage() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [payableToDelete, setPayableToDelete] = useState<any>(null);
 
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<PayableForm>({ resolver: zodResolver(payableSchema), defaultValues: { currency: 'USD' } });
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<PayableForm>({ resolver: zodResolver(payableSchema), defaultValues: { currency: (company?.currency ?? 'NGN') } });
 
   const load = async () => {
     if (!company?.id) return;
@@ -200,9 +200,9 @@ export default function PayablesPage() {
                     </div>
                     <div><Label>Invoice Number *</Label><Input className="mt-1" {...register('invoice_number')} placeholder="BILL-2024-0001" /></div>
                     <div><Label>Currency</Label>
-                      <Select defaultValue="USD" onValueChange={(v) => register('currency').onChange({ target: { value: v } })}>
+                      <Select defaultValue={company?.currency ?? 'NGN'} onValueChange={(v) => register('currency').onChange({ target: { value: v } })}>
                         <SelectTrigger><SelectValue /></SelectTrigger>
-                        <SelectContent><SelectItem value="USD">USD</SelectItem><SelectItem value="EUR">EUR</SelectItem><SelectItem value="GBP">GBP</SelectItem></SelectContent>
+                        <SelectContent><SelectItem value="NGN">NGN</SelectItem><SelectItem value="USD">USD</SelectItem><SelectItem value="EUR">EUR</SelectItem><SelectItem value="GBP">GBP</SelectItem></SelectContent>
                       </Select>
                     </div>
                     <div><Label>Invoice Date *</Label><Input className="mt-1" type="date" {...register('invoice_date')} /></div>

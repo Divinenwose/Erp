@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Download, FileText, Calendar, TrendingUp, DollarSign } from 'lucide-react';
+import { Download, FileText, Calendar, TrendingUp, Banknote } from 'lucide-react';
 import { format } from 'date-fns';
 import { exportExcel } from '@/lib/excel-export';
 import { endOfMonthTs } from '@/lib/utils';
@@ -73,7 +73,7 @@ export default function PurchaseRequestsReportsPage() {
       id: 'approval',
       title: 'Approval Workflow',
       description: 'Approval time and efficiency metrics',
-      icon: DollarSign,
+      icon: Banknote,
       color: 'bg-amber-50 dark:bg-amber-950/30',
       iconColor: 'text-amber-600',
     },

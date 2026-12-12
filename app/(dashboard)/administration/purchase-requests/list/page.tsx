@@ -13,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Search, Plus, Download, DollarSign } from 'lucide-react';
+import { Search, Plus, Download, Banknote } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { formatMoney, endOfMonth } from '@/lib/utils';

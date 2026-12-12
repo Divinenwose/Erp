@@ -7,7 +7,7 @@ import PageHeader from '@/components/common/PageHeader';
 import KPICard from '@/components/common/KPICard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Clipboard, Clock, CheckCircle, DollarSign, Plus, AlertTriangle } from 'lucide-react';
+import { Clipboard, Clock, CheckCircle, Banknote, Plus, AlertTriangle } from 'lucide-react';
 import Link from 'next/link';
 import { format } from 'date-fns';
 import { endOfMonthTs } from '@/lib/utils';
@@ -117,7 +117,7 @@ export default function PurchaseRequestsDashboardPage() {
           title="Total Value"
           value={loading ? 0 : totalValue}
           prefix="$"
-          icon={<DollarSign className="h-4 w-4 text-purple-600" />}
+          icon={<Banknote className="h-4 w-4 text-purple-600" />}
           iconBg="bg-purple-50 dark:bg-purple-950/50"
         />
       </div>

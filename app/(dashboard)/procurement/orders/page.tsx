@@ -92,7 +92,7 @@ export default function PurchaseOrdersPage() {
       notes: data.notes,
       terms: data.terms,
       status: 'draft',
-      currency: company.currency ?? 'USD',
+      currency: company.currency ?? 'NGN',
       created_by: user?.id,
     });
     

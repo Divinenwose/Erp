@@ -33,7 +33,7 @@ const contractSchema = z.object({
   proposal_id: z.string().optional(),
   contract_type: z.string().default('new_business'),
   contract_value: z.coerce.number().min(0).default(0),
-  currency: z.string().default('USD'),
+  currency: z.string().default('NGN'),
   start_date: z.string().optional(),
   end_date: z.string().optional(),
   terms: z.string().optional(),
@@ -57,7 +57,7 @@ export default function ContractsPage() {
 
   const { register, handleSubmit, reset, control, formState: { errors, isSubmitting } } = useForm<ContractForm>({
     resolver: zodResolver(contractSchema),
-    defaultValues: { contract_type: 'new_business', currency: 'USD' },
+    defaultValues: { contract_type: 'new_business', currency: (company?.currency ?? 'NGN') },
   });
 
   const load = async () => {
@@ -88,7 +88,7 @@ export default function ContractsPage() {
       proposal_id: cont.proposal_id ?? '',
       contract_type: cont.contract_type,
       contract_value: cont.contract_value ?? 0,
-      currency: cont.currency ?? 'USD',
+      currency: cont.currency ?? (company?.currency ?? 'NGN'),
       start_date: cont.start_date ?? '',
       end_date: cont.end_date ?? '',
       terms: cont.terms ?? '',
@@ -133,7 +133,7 @@ export default function ContractsPage() {
       toast.success('Contract created');
     }
     
-    reset({ contract_type: 'new_business', currency: 'USD' });
+    reset({ contract_type: 'new_business', currency: (company?.currency ?? 'NGN') });
     setEditContract(null);
     setDialogOpen(false);
     load();
@@ -166,7 +166,7 @@ export default function ContractsPage() {
         total_amount: cont.contract_value,
         balance_due: cont.contract_value,
         paid_amount: 0,
-        currency: cont.currency ?? 'USD',
+        currency: cont.currency ?? (company?.currency ?? 'NGN'),
         notes: `Contract: ${cont.contract_number}`,
         status: 'pending',
         created_by: user?.id,
@@ -236,7 +236,7 @@ export default function ContractsPage() {
           <Button variant="outline" size="sm"><Download className="h-4 w-4 mr-2" />Export</Button>
         </Can>
         <Can resource="contracts" action="create">
-          <Dialog open={dialogOpen} onOpenChange={open => { if (!open) { setEditContract(null); reset({ contract_type: 'new_business', currency: 'USD' }); } setDialogOpen(open); }}>
+          <Dialog open={dialogOpen} onOpenChange={open => { if (!open) { setEditContract(null); reset({ contract_type: 'new_business', currency: (company?.currency ?? 'NGN') }); } setDialogOpen(open); }}>
             <DialogTrigger asChild>
               <Button size="sm" className="bg-blue-600 hover:bg-blue-700"><Plus className="h-4 w-4 mr-2" />New Contract</Button>
             </DialogTrigger>
@@ -288,7 +288,7 @@ export default function ContractsPage() {
                     <Controller name="currency" control={control} render={({ field }) => (
                       <Select onValueChange={field.onChange} value={field.value}>
                         <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
-                        <SelectContent><SelectItem value="USD">USD</SelectItem><SelectItem value="EUR">EUR</SelectItem><SelectItem value="GBP">GBP</SelectItem></SelectContent>
+                        <SelectContent><SelectItem value="NGN">NGN</SelectItem><SelectItem value="USD">USD</SelectItem><SelectItem value="EUR">EUR</SelectItem><SelectItem value="GBP">GBP</SelectItem></SelectContent>
                       </Select>
                     )} />
                   </div>
@@ -299,7 +299,7 @@ export default function ContractsPage() {
                 <div><Label>Renewal Terms</Label><Textarea className="mt-1" {...register('renewal_terms')} /></div>
                 <div><Label>Notes</Label><Textarea className="mt-1" {...register('notes')} /></div>
                 <div className="flex justify-end gap-2">
-                  <Button type="button" variant="outline" onClick={() => { setDialogOpen(false); reset({ contract_type: 'new_business', currency: 'USD' }); setEditContract(null); }}>Cancel</Button>
+                  <Button type="button" variant="outline" onClick={() => { setDialogOpen(false); reset({ contract_type: 'new_business', currency: (company?.currency ?? 'NGN') }); setEditContract(null); }}>Cancel</Button>
                   <Button type="submit" className="bg-blue-600 hover:bg-blue-700" disabled={isSubmitting}>{editContract ? 'Update' : 'Create Contract'}</Button>
                 </div>
               </form>

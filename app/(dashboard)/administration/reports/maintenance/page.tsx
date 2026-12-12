@@ -11,7 +11,7 @@ import DataTable, { Column } from '@/components/common/DataTable';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import StatusBadge from '@/components/common/StatusBadge';
-import { Wrench, Download, DollarSign } from 'lucide-react';
+import { Wrench, Download, Banknote } from 'lucide-react';
 
 export default function MaintenanceReportPage() {
   const { company } = useAuth();
@@ -61,7 +61,7 @@ export default function MaintenanceReportPage() {
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
         <KPICard title="Completed" value={completed} icon={<Wrench className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
         <KPICard title="Pending" value={pending} icon={<Wrench className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
-        <KPICard title="Total Cost" value={formatCurrency(totalCost, company?.currency)} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Total Cost" value={formatCurrency(totalCost, company?.currency)} icon={<Banknote className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
       </div>
 
       <Card><CardContent className="p-0"><DataTable columns={columns} data={workOrders} loading={loading} emptyTitle="No work orders" /></CardContent></Card>

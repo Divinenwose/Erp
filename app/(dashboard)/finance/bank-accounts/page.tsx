@@ -30,7 +30,7 @@ const bankAccountSchema = z.object({
   account_number: z.string().min(1, 'Required'),
   bank_name: z.string().min(1, 'Required'),
   account_type: z.string().min(1, 'Required'),
-  currency: z.string().default('USD'),
+  currency: z.string().default('NGN'),
   opening_balance: z.coerce.number().min(0).default(0),
   notes: z.string().optional(),
 });
@@ -167,9 +167,9 @@ export default function BankAccountsPage() {
                       </Select>
                     </div>
                     <div><Label>Currency *</Label>
-                      <Select onValueChange={(v) => register('currency').onChange({ target: { value: v } })}>
+                      <Select defaultValue={company?.currency ?? 'NGN'} onValueChange={(v) => register('currency').onChange({ target: { value: v } })}>
                         <SelectTrigger><SelectValue placeholder="Select currency" /></SelectTrigger>
-                        <SelectContent><SelectItem value="USD">USD</SelectItem><SelectItem value="EUR">EUR</SelectItem><SelectItem value="GBP">GBP</SelectItem></SelectContent>
+                        <SelectContent><SelectItem value="NGN">NGN</SelectItem><SelectItem value="USD">USD</SelectItem><SelectItem value="EUR">EUR</SelectItem><SelectItem value="GBP">GBP</SelectItem></SelectContent>
                       </Select>
                     </div>
                     <div><Label>Opening Balance</Label><Input className="mt-1" type="number" step="0.01" {...register('opening_balance')} defaultValue={0} /></div>

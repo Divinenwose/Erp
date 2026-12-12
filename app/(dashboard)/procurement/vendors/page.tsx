@@ -36,7 +36,7 @@ const vendorSchema = z.object({
   state: z.string().optional(),
   country: z.string().optional(),
   payment_terms: z.coerce.number().default(30),
-  currency: z.string().default('USD'),
+  currency: z.string().default('NGN'),
   tax_id: z.string().optional(),
   bank_name: z.string().optional(),
   bank_account: z.string().optional(),
@@ -68,7 +68,7 @@ export default function VendorsPage() {
   const [selectedVendor, setSelectedVendor] = useState<any>(null);
   const [vendorToDelete, setVendorToDelete] = useState<any>(null);
 
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<VendorForm>({ resolver: zodResolver(vendorSchema), defaultValues: { payment_terms: 30, currency: 'USD' } });
+  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm<VendorForm>({ resolver: zodResolver(vendorSchema), defaultValues: { payment_terms: 30, currency: (company?.currency ?? 'NGN') } });
   const { register: registerComm, handleSubmit: handleSubmitComm, reset: resetComm, formState: { errors: commErrors, isSubmitting: isSubmittingComm } } = useForm<CommForm>({ resolver: zodResolver(commSchema) });
 
   const load = async () => {
@@ -230,9 +230,9 @@ export default function VendorsPage() {
                       </Select>
                     </div>
                     <div><Label>Currency</Label>
-                      <Select defaultValue="USD" onValueChange={(v) => register('currency').onChange({ target: { value: v } })}>
+                      <Select defaultValue={company?.currency ?? 'NGN'} onValueChange={(v) => register('currency').onChange({ target: { value: v } })}>
                         <SelectTrigger><SelectValue /></SelectTrigger>
-                        <SelectContent><SelectItem value="USD">USD</SelectItem><SelectItem value="EUR">EUR</SelectItem><SelectItem value="GBP">GBP</SelectItem></SelectContent>
+                        <SelectContent><SelectItem value="NGN">NGN</SelectItem><SelectItem value="USD">USD</SelectItem><SelectItem value="EUR">EUR</SelectItem><SelectItem value="GBP">GBP</SelectItem></SelectContent>
                       </Select>
                     </div>
                     <div><Label>Payment Terms (days)</Label><Input className="mt-1" type="number" {...register('payment_terms')} /></div>

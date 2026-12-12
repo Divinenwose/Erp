@@ -11,7 +11,7 @@ import DataTable, { Column } from '@/components/common/DataTable';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Fuel, Download, DollarSign } from 'lucide-react';
+import { Fuel, Download, Banknote } from 'lucide-react';
 import { format } from 'date-fns';
 
 export default function FuelReportPage() {
@@ -71,7 +71,7 @@ export default function FuelReportPage() {
       </PageHeader>
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-        <KPICard title="Total Cost" value={formatCurrency(totalCost, company?.currency)} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Total Cost" value={formatCurrency(totalCost, company?.currency)} icon={<Banknote className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Total Quantity" value={totalQuantity.toFixed(1)} icon={<Fuel className="h-4 w-4 text-violet-600" />} iconBg="bg-violet-50 dark:bg-violet-950/50" loading={loading} />
         <KPICard title="Fill-ups" value={records.length} icon={<Fuel className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
       </div>

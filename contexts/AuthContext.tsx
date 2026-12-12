@@ -318,6 +318,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         table: 'departments',
         filter: `company_id=eq.${profile.company_id}`,
       }, refreshAuthorization);
+      // Company settings (e.g. default currency) are managed by the super admin; pick up changes live.
+      channel = channel.on('postgres_changes', {
+        event: 'UPDATE',
+        schema: 'public',
+        table: 'companies',
+        filter: `id=eq.${profile.company_id}`,
+      }, refreshAuthorization);
     }
 
     channel = channel.subscribe(status => {

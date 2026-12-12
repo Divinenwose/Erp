@@ -10,7 +10,7 @@ import KPICard from '@/components/common/KPICard';
 import DataTable, { Column } from '@/components/common/DataTable';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Star, Download, DollarSign, TrendingDown } from 'lucide-react';
+import { Star, Download, Banknote, TrendingDown } from 'lucide-react';
 
 export default function VendorsReportPage() {
   const { company } = useAuth();
@@ -64,7 +64,7 @@ export default function VendorsReportPage() {
 
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
         <KPICard title="Avg Rating" value={`${avgRating} / 5`} icon={<Star className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
-        <KPICard title="Total Spend" value={formatCurrency(totalSpend, company?.currency)} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Total Spend" value={formatCurrency(totalSpend, company?.currency)} icon={<Banknote className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Late Deliveries" value={totalLateDeliveries} icon={<TrendingDown className="h-4 w-4 text-red-600" />} iconBg="bg-red-50 dark:bg-red-950/50" loading={loading} />
       </div>
 

@@ -542,7 +542,7 @@ export default function DashboardPage() {
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-semibold">Revenue vs Expenses (Last 6 Months)</CardTitle>
             <CardDescription>
-              Paid invoice amounts by issue date and approved or reimbursed expenses by expense date · {company?.currency ?? 'USD'}
+              Paid invoice amounts by issue date and approved or reimbursed expenses by expense date · {company?.currency ?? 'NGN'}
             </CardDescription>
           </CardHeader>
           <CardContent>

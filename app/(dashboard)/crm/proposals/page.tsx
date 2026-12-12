@@ -32,7 +32,7 @@ const proposalSchema = z.object({
   subtotal: z.coerce.number().min(0).default(0),
   tax_amount: z.coerce.number().min(0).default(0),
   discount_amount: z.coerce.number().min(0).default(0),
-  currency: z.string().default('USD'),
+  currency: z.string().default('NGN'),
   valid_until: z.string().optional(),
   notes: z.string().optional(),
 });
@@ -52,7 +52,7 @@ export default function ProposalsPage() {
 
   const { register, handleSubmit, reset, control, formState: { errors, isSubmitting } } = useForm<ProposalForm>({
     resolver: zodResolver(proposalSchema),
-    defaultValues: { currency: 'USD' },
+    defaultValues: { currency: (company?.currency ?? 'NGN') },
   });
 
   const load = async () => {
@@ -80,7 +80,7 @@ export default function ProposalsPage() {
       subtotal: prop.subtotal ?? 0,
       tax_amount: prop.tax_amount ?? 0,
       discount_amount: prop.discount_amount ?? 0,
-      currency: prop.currency ?? 'USD',
+      currency: prop.currency ?? (company?.currency ?? 'NGN'),
       valid_until: prop.valid_until ?? '',
       notes: prop.notes ?? '',
     });
@@ -125,7 +125,7 @@ export default function ProposalsPage() {
       toast.success('Proposal created');
     }
     
-    reset({ currency: 'USD' });
+    reset({ currency: (company?.currency ?? 'NGN') });
     setEditProposal(null);
     setDialogOpen(false);
     load();
@@ -203,7 +203,7 @@ export default function ProposalsPage() {
           <Button variant="outline" size="sm"><Download className="h-4 w-4 mr-2" />Export</Button>
         </Can>
         <Can resource="proposals" action="create">
-          <Dialog open={dialogOpen} onOpenChange={open => { if (!open) { setEditProposal(null); reset({ currency: 'USD' }); } setDialogOpen(open); }}>
+          <Dialog open={dialogOpen} onOpenChange={open => { if (!open) { setEditProposal(null); reset({ currency: (company?.currency ?? 'NGN') }); } setDialogOpen(open); }}>
             <DialogTrigger asChild>
               <Button size="sm" className="bg-blue-600 hover:bg-blue-700"><Plus className="h-4 w-4 mr-2" />New Proposal</Button>
             </DialogTrigger>
@@ -236,7 +236,7 @@ export default function ProposalsPage() {
                     <Controller name="currency" control={control} render={({ field }) => (
                       <Select onValueChange={field.onChange} value={field.value}>
                         <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
-                        <SelectContent><SelectItem value="USD">USD</SelectItem><SelectItem value="EUR">EUR</SelectItem><SelectItem value="GBP">GBP</SelectItem></SelectContent>
+                        <SelectContent><SelectItem value="NGN">NGN</SelectItem><SelectItem value="USD">USD</SelectItem><SelectItem value="EUR">EUR</SelectItem><SelectItem value="GBP">GBP</SelectItem></SelectContent>
                       </Select>
                     )} />
                   </div>
@@ -244,7 +244,7 @@ export default function ProposalsPage() {
                 </div>
                 <div><Label>Notes</Label><Textarea className="mt-1" {...register('notes')} /></div>
                 <div className="flex justify-end gap-2">
-                  <Button type="button" variant="outline" onClick={() => { setDialogOpen(false); reset({ currency: 'USD' }); setEditProposal(null); }}>Cancel</Button>
+                  <Button type="button" variant="outline" onClick={() => { setDialogOpen(false); reset({ currency: (company?.currency ?? 'NGN') }); setEditProposal(null); }}>Cancel</Button>
                   <Button type="submit" className="bg-blue-600 hover:bg-blue-700" disabled={isSubmitting}>{editProposal ? 'Update' : 'Create Proposal'}</Button>
                 </div>
               </form>

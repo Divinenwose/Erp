@@ -37,7 +37,7 @@ const custSchema = z.object({
   customer_type: z.string().default('business'),
   credit_limit: z.coerce.number().min(0).default(0),
   payment_terms: z.coerce.number().int().min(0).default(30),
-  currency: z.string().default('USD'),
+  currency: z.string().default('NGN'),
   status: z.string().default('active'),
 });
 type CustForm = z.infer<typeof custSchema>;
@@ -55,7 +55,7 @@ export default function CustomersPage() {
 
   const { register, handleSubmit, reset, control, formState: { errors, isSubmitting } } = useForm<CustForm>({
     resolver: zodResolver(custSchema),
-    defaultValues: { customer_type: 'business', payment_terms: 30, currency: 'USD', status: 'active' },
+    defaultValues: { customer_type: 'business', payment_terms: 30, currency: (company?.currency ?? 'NGN'), status: 'active' },
   });
 
   const load = async () => {

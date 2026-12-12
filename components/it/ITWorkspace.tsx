@@ -694,7 +694,7 @@ export default function ITWorkspace({ section = 'overview' }: { section?: string
     { key: 'title', header: 'Record', sortable: true },
     { key: 'record_type', header: 'Type', cell: row => <span className="capitalize">{String(row.record_type).replace(/_/g, ' ')}</span> },
     { key: 'vendor_name', header: section === 'vendors' ? 'Provider' : 'Metric / Provider', cell: row => row.vendor_name || [row.metric_name, row.metric_value, row.metric_unit].filter(value => value != null && value !== '').join(' ') || '—' },
-    { key: 'amount', header: 'Amount', cell: row => row.amount == null ? '—' : new Intl.NumberFormat(undefined, { style: 'currency', currency: company?.currency || 'USD' }).format(Number(row.amount)) },
+    { key: 'amount', header: 'Amount', cell: row => row.amount == null ? '—' : new Intl.NumberFormat(undefined, { style: 'currency', currency: company?.currency || 'NGN' }).format(Number(row.amount)) },
     { key: 'due_date', header: 'Due Date', cell: row => row.due_date || row.event_date || '—' },
     { key: 'status', header: 'Status', cell: row => <StatusBadge status={row.status} /> },
     { key: 'workflow_stage', header: 'Workflow', cell: row => row.workflow_stage ? STAGE_LABELS[row.workflow_stage] : '—' },

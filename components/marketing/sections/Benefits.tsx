@@ -1,9 +1,9 @@
-import { Zap, Shield, BarChart3, Smartphone, Globe, Cloud, Bot, GitBranch, DollarSign, Layers } from 'lucide-react';
+import { Zap, Shield, BarChart3, Smartphone, Globe, Cloud, Bot, GitBranch, Banknote, Layers } from 'lucide-react';
 
 const benefits = [
   { icon: Zap, title: 'Blazing Fast Setup', desc: 'Get your entire company live in under 30 minutes with guided onboarding and pre-built templates.', color: 'text-amber-400', bg: 'bg-amber-500/10' },
   { icon: Shield, title: 'Enterprise-Grade Security', desc: 'Bank-level encryption, SOC 2 compliance, role-based access, and comprehensive audit logs.', color: 'text-blue-400', bg: 'bg-blue-500/10' },
-  { icon: DollarSign, title: 'Fraction of SAP Cost', desc: 'Get 80% of SAP functionality at 10% of the price. No hidden fees, no expensive consultants.', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
+  { icon: Banknote, title: 'Fraction of SAP Cost', desc: 'Get 80% of SAP functionality at 10% of the price. No hidden fees, no expensive consultants.', color: 'text-emerald-400', bg: 'bg-emerald-500/10' },
   { icon: BarChart3, title: 'Real-Time Intelligence', desc: 'Live dashboards, automated reports, and drill-down analytics that update every 30 seconds.', color: 'text-violet-400', bg: 'bg-violet-500/10' },
   { icon: Smartphone, title: 'Mobile-First Design', desc: 'Full functionality on any device. Your team stays productive whether in office or in the field.', color: 'text-cyan-400', bg: 'bg-cyan-500/10' },
   { icon: Cloud, title: 'Cloud-Native Infrastructure', desc: '99.9% uptime SLA, automatic backups, instant updates, and global CDN delivery.', color: 'text-sky-400', bg: 'bg-sky-500/10' },

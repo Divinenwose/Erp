@@ -8,7 +8,7 @@ import PageHeader from '@/components/common/PageHeader';
 import KPICard from '@/components/common/KPICard';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { BarChart3, Download, Calendar, TrendingUp, Scale, PieChart, FileText, DollarSign, Users, Activity } from 'lucide-react';
+import { BarChart3, Download, Calendar, TrendingUp, Scale, PieChart, FileText, Banknote, Users, Activity } from 'lucide-react';
 import { exportExcel } from '@/lib/excel-export';
 import { toast } from 'sonner';
 
@@ -19,7 +19,7 @@ const reportTypes = [
   { id: 'ar_aging', title: 'Accounts Receivable Aging', description: 'Track overdue customer invoices', icon: Calendar, color: 'bg-amber-50 dark:bg-amber-950/30', iconColor: 'text-amber-600' },
   { id: 'ap_aging', title: 'Accounts Payable Aging', description: 'Monitor outstanding vendor bills', icon: FileText, color: 'bg-rose-50 dark:bg-rose-950/30', iconColor: 'text-rose-600' },
   { id: 'budget_vs_actual', title: 'Budget vs. Actual', description: 'Compare planned vs. actual expenditures', icon: PieChart, color: 'bg-cyan-50 dark:bg-cyan-950/30', iconColor: 'text-cyan-600' },
-  { id: 'expense_analysis', title: 'Expense Analysis', description: 'Detailed expense breakdown by category', icon: DollarSign, color: 'bg-pink-50 dark:bg-pink-950/30', iconColor: 'text-pink-600' },
+  { id: 'expense_analysis', title: 'Expense Analysis', description: 'Detailed expense breakdown by category', icon: Banknote, color: 'bg-pink-50 dark:bg-pink-950/30', iconColor: 'text-pink-600' },
   { id: 'revenue_analysis', title: 'Revenue Analysis', description: 'Revenue trends and performance metrics', icon: Activity, color: 'bg-indigo-50 dark:bg-indigo-950/30', iconColor: 'text-indigo-600' },
   { id: 'vendor_performance', title: 'Vendor Performance', description: 'Track vendor metrics and relationships', icon: Users, color: 'bg-orange-50 dark:bg-orange-950/30', iconColor: 'text-orange-600' },
 ];

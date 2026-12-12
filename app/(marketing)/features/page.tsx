@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  Users, DollarSign, ShoppingCart, Package, Target,
+  Users, Banknote, ShoppingCart, Package, Target,
   FolderKanban, Building2, Car, Headphones, BarChart3,
   Shield, BookOpen, CheckSquare, Wrench, ArrowRight,
 } from "lucide-react";
@@ -20,7 +20,7 @@ const modules = [
     features: ["Employee records & org chart", "Payroll & tax automation", "Leave & attendance tracking", "Performance reviews"],
   },
   {
-    icon: DollarSign,
+    icon: Banknote,
     title: "Finance & Accounting",
     description: "Real-time financial visibility across every business unit and geography.",
     features: ["General ledger & journals", "Accounts payable / receivable", "Multi-currency support", "Financial reporting"],

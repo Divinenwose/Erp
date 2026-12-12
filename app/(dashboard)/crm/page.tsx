@@ -9,7 +9,7 @@ import PageHeader from '@/components/common/PageHeader';
 import KPICard from '@/components/common/KPICard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Users, Target, TrendingUp, DollarSign, FileText, Calendar, Phone, Building2, Award } from 'lucide-react';
+import { Users, Target, TrendingUp, Banknote, FileText, Calendar, Phone, Building2, Award } from 'lucide-react';
 import Link from 'next/link';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 
@@ -107,7 +107,7 @@ export default function CRMOverviewPage() {
         {canLeads && <KPICard title="Total Leads" value={kpiData.totalLeads} icon={<Target className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />}
         {canLeads && <KPICard title="Active Leads" value={kpiData.activeLeads} icon={<TrendingUp className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />}
         {canCustomers && <KPICard title="Customers" value={kpiData.totalCustomers} icon={<Building2 className="h-4 w-4 text-violet-600" />} iconBg="bg-violet-50 dark:bg-violet-950/50" loading={loading} />}
-        {canPipeline && <KPICard title="Pipeline Value" value={formatCurrency(kpiData.pipelineValue, company?.currency)} icon={<DollarSign className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />}
+        {canPipeline && <KPICard title="Pipeline Value" value={formatCurrency(kpiData.pipelineValue, company?.currency)} icon={<Banknote className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />}
         {canPipeline && <KPICard title="Won Revenue" value={formatCurrency(kpiData.wonRevenue, company?.currency)} icon={<Award className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />}
         {canProposals && <KPICard title="Active Proposals" value={kpiData.activeProposals} icon={<FileText className="h-4 w-4 text-pink-600" />} iconBg="bg-pink-50 dark:bg-pink-950/50" loading={loading} />}
         {canContracts && <KPICard title="Active Contracts" value={kpiData.activeContracts} icon={<Award className="h-4 w-4 text-cyan-600" />} iconBg="bg-cyan-50 dark:bg-cyan-950/50" loading={loading} />}

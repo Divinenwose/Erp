@@ -10,7 +10,7 @@ import KPICard from '@/components/common/KPICard';
 import DataTable, { Column } from '@/components/common/DataTable';
 import { Card, CardContent } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { ShoppingCart, Download, TrendingUp, Calendar, DollarSign, Package, User } from 'lucide-react';
+import { ShoppingCart, Download, TrendingUp, Calendar, Banknote, Package, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function BuyingActivitiesPage() {
@@ -81,7 +81,7 @@ export default function BuyingActivitiesPage() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <KPICard title="Total Activities" value={totalActivities} icon={<ShoppingCart className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
-          <KPICard title="Total Spend" value={formatCurrency(totalSpend, company?.currency)} icon={<DollarSign className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
+          <KPICard title="Total Spend" value={formatCurrency(totalSpend, company?.currency)} icon={<Banknote className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
           <KPICard title="Purchase Orders" value={poCount} icon={<Package className="h-4 w-4 text-violet-600" />} iconBg="bg-violet-50 dark:bg-violet-950/50" loading={loading} />
           <KPICard title="Goods Received" value={grnCount} icon={<Calendar className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
         </div>

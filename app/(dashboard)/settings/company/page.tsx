@@ -307,26 +307,13 @@ export default function CompanySettingsPage() {
         </TabsContent>
 
         <TabsContent value="billing">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-            {['Starter', 'Professional', 'Business', 'Enterprise'].map((plan, i) => (
-              <Card key={plan} className={`dark:bg-gray-900 dark:border-gray-800 ${i === 2 ? 'border-blue-500 ring-2 ring-blue-500/20' : ''}`}>
-                <CardHeader>
-                  <div className="flex items-center justify-between">
-                    <CardTitle className="text-sm font-semibold">{plan}</CardTitle>
-                    {i === 2 && <Badge className="bg-blue-600 text-white text-xs">Popular</Badge>}
-                  </div>
-                  <div className="text-2xl font-bold text-gray-900 dark:text-white">
-                    {['$29', '$79', '$149', 'Custom'][i]}<span className="text-sm font-normal text-gray-500">/mo</span>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <Button size="sm" className={`w-full ${company?.subscription_plan?.toLowerCase() === plan.toLowerCase() ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-blue-600 hover:bg-blue-700'}`}>
-                    {company?.subscription_plan?.toLowerCase() === plan.toLowerCase() ? 'Current Plan' : 'Upgrade'}
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <Card className="dark:bg-gray-900 dark:border-gray-800">
+            <CardHeader><CardTitle className="text-sm font-semibold">Plan &amp; Billing</CardTitle></CardHeader>
+            <CardContent className="space-y-3">
+              <p className="text-sm text-gray-600 dark:text-gray-400">Current plan: <span className="font-semibold capitalize">{company?.subscription_plan ?? '—'}</span></p>
+              <Button asChild size="sm" className="bg-blue-600 hover:bg-blue-700"><a href="/settings/billing">Open billing &amp; plans</a></Button>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="security">

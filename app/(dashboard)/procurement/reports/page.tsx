@@ -11,7 +11,7 @@ import DataTable, { Column } from '@/components/common/DataTable';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { FileText, Download, ShoppingCart, Package, DollarSign, TrendingUp, Building2, RefreshCw } from 'lucide-react';
+import { FileText, Download, ShoppingCart, Package, Banknote, TrendingUp, Building2, RefreshCw } from 'lucide-react';
 
 export default function ProcurementReportsPage() {
   const { company } = useAuth();
@@ -131,7 +131,7 @@ export default function ProcurementReportsPage() {
           <TabsList className="grid w-full grid-cols-6 lg:w-auto">
             <TabsTrigger value="po-status"><ShoppingCart className="h-4 w-4 mr-2" />PO Status</TabsTrigger>
             <TabsTrigger value="delivery"><Package className="h-4 w-4 mr-2" />Delivery</TabsTrigger>
-            <TabsTrigger value="invoice"><DollarSign className="h-4 w-4 mr-2" />Invoice</TabsTrigger>
+            <TabsTrigger value="invoice"><Banknote className="h-4 w-4 mr-2" />Invoice</TabsTrigger>
             <TabsTrigger value="supplier"><Building2 className="h-4 w-4 mr-2" />Supplier</TabsTrigger>
             <TabsTrigger value="replenishment"><RefreshCw className="h-4 w-4 mr-2" />Replenishment</TabsTrigger>
             <TabsTrigger value="activity"><TrendingUp className="h-4 w-4 mr-2" />Activities</TabsTrigger>

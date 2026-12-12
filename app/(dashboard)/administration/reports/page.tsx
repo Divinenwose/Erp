@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { BarChart3, Download, FileText, Calendar, Users, DollarSign, TrendingUp, Printer, Briefcase } from 'lucide-react';
+import { BarChart3, Download, FileText, Calendar, Users, Banknote, TrendingUp, Printer, Briefcase } from 'lucide-react';
 import { format, subMonths } from 'date-fns';
 import Link from 'next/link';
 import { exportExcel } from '@/lib/excel-export';
@@ -61,7 +61,7 @@ export default function AdministrationReportsPage() {
       id: 'fuel',
       title: 'Fuel Reports',
       description: 'Vehicle fuel consumption and cost analysis',
-      icon: DollarSign,
+      icon: Banknote,
       color: 'bg-amber-50 dark:bg-amber-950/30',
       iconColor: 'text-amber-600',
       href: '/administration/reports/fuel',
@@ -319,7 +319,7 @@ export default function AdministrationReportsPage() {
           title="Total Spend"
           value={loading ? 0 : totalSpend}
           prefix="$"
-          icon={<DollarSign className="h-4 w-4 text-amber-600" />}
+          icon={<Banknote className="h-4 w-4 text-amber-600" />}
           iconBg="bg-amber-50 dark:bg-amber-950/50"
         />
         <KPICard
@@ -382,11 +382,11 @@ export default function AdministrationReportsPage() {
               <span className="text-sm">Assets Excel</span>
             </Button>
             <Button variant="outline" className="h-auto py-4 flex flex-col gap-2" onClick={exportSpendingCSV}>
-              <DollarSign className="h-5 w-5" />
+              <Banknote className="h-5 w-5" />
               <span className="text-sm">Spending CSV</span>
             </Button>
             <Button variant="outline" className="h-auto py-4 flex flex-col gap-2" onClick={() => void exportQuickReport('spending')}>
-              <DollarSign className="h-5 w-5" />
+              <Banknote className="h-5 w-5" />
               <span className="text-sm">Spending Excel</span>
             </Button>
             <Button variant="outline" className="h-auto py-4 flex flex-col gap-2" onClick={handlePrint}>

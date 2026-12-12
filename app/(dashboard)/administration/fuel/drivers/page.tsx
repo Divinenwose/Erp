@@ -9,7 +9,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Search, Download, Car, TrendingUp, DollarSign, Fuel } from 'lucide-react';
+import { Search, Download, Car, TrendingUp, Banknote, Fuel } from 'lucide-react';
 import { format } from 'date-fns';
 import { formatMoney, endOfMonth } from '@/lib/utils';
 

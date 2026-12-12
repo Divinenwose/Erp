@@ -5,14 +5,14 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export function formatCurrency(amount: number, currency = 'USD', locale = 'en-US') {
-  return new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount);
+export function formatCurrency(amount: number, currency?: string | null, locale?: string) {
+  const code = currency || 'NGN';
+  return new Intl.NumberFormat(locale ?? (code === 'NGN' ? 'en-NG' : 'en-US'), { style: 'currency', currency: code }).format(amount);
 }
 
 /** Money in the company's own currency (Naira when none is set). */
 export function formatMoney(amount: number | null | undefined, currency?: string | null) {
-  const code = currency || 'NGN';
-  return formatCurrency(Number(amount ?? 0), code, code === 'NGN' ? 'en-NG' : 'en-US');
+  return formatCurrency(Number(amount ?? 0), currency);
 }
 
 /** Last day of a 'YYYY-MM' month as 'YYYY-MM-DD' (for date columns). */

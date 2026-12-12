@@ -127,7 +127,7 @@ export default function EmployeesPage() {
       }
       toast.success('Employee updated');
     } else {
-      const { error } = await supabase.from('employees').insert({ ...data, company_id: company.id, salary_currency: company.currency ?? 'USD' });
+      const { error } = await supabase.from('employees').insert({ ...data, company_id: company.id, salary_currency: company.currency ?? 'NGN' });
       if (error) { toast.error(error.message || 'Failed to create employee'); return; }
       toast.success('Employee added');
     }
@@ -211,7 +211,7 @@ export default function EmployeesPage() {
           emergency_contact_name: String(values.emergency_contact_name ?? '').trim() || null,
           emergency_contact_phone: String(values.emergency_contact_phone ?? '').trim() || null,
           salary,
-          salary_currency: company.currency ?? 'USD',
+          salary_currency: company.currency ?? 'NGN',
         };
       });
 

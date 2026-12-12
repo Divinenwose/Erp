@@ -15,7 +15,7 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Building2, Plus, Edit, Trash2, Phone, Mail, MapPin, DollarSign } from 'lucide-react';
+import { Building2, Plus, Edit, Trash2, Phone, Mail, MapPin, Banknote } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Badge } from '@/components/ui/badge';
 import StatusBadge from '@/components/common/StatusBadge';
@@ -283,7 +283,7 @@ export default function CleaningVendorsPage() {
       sortable: true,
       cell: (row) => (
         <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
-          <DollarSign className="h-3 w-3" />
+          <Banknote className="h-3 w-3" />
           <span>{row.monthly_cost ? row.monthly_cost.toFixed(2) : '—'}</span>
         </div>
       ),
@@ -452,7 +452,7 @@ export default function CleaningVendorsPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KPICard title="Total Vendors" value={vendors.length} icon={<Building2 className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Active" value={active} icon={<Building2 className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
-        <KPICard title="Monthly Cost" value={formatMoney(totalMonthlyCost, company?.currency)} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Monthly Cost" value={formatMoney(totalMonthlyCost, company?.currency)} icon={<Banknote className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
       </div>
 
       <DataTable

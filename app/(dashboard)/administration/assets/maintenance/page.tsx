@@ -15,7 +15,7 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Wrench, Plus, Edit, Trash2, Calendar, DollarSign, Package } from 'lucide-react';
+import { Wrench, Plus, Edit, Trash2, Calendar, Banknote, Package } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Badge } from '@/components/ui/badge';
 import StatusBadge from '@/components/common/StatusBadge';
@@ -316,7 +316,7 @@ export default function AssetMaintenancePage() {
       sortable: true,
       cell: (row) => (
         <div className="flex items-center gap-1 text-sm text-gray-600 dark:text-gray-400">
-          <DollarSign className="h-3 w-3" />
+          <Banknote className="h-3 w-3" />
           <span>{row.cost ? row.cost.toFixed(2) : '—'}</span>
         </div>
       ),
@@ -499,7 +499,7 @@ export default function AssetMaintenancePage() {
         <KPICard title="Total Records" value={maintenance.length} icon={<Wrench className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Scheduled" value={scheduled} icon={<Calendar className="h-4 w-4 text-orange-600" />} iconBg="bg-orange-50 dark:bg-orange-950/50" loading={loading} />
         <KPICard title="Completed" value={completed} icon={<Wrench className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
-        <KPICard title="Total Cost" value={formatMoney(totalCost, company?.currency)} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Total Cost" value={formatMoney(totalCost, company?.currency)} icon={<Banknote className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
       </div>
 
       <DataTable

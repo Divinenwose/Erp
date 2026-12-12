@@ -8,7 +8,7 @@ import KPICard from '@/components/common/KPICard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Fuel, Car, TrendingUp, TrendingDown, DollarSign, Plus, ArrowUpRight, ArrowDownRight } from 'lucide-react';
+import { Fuel, Car, TrendingUp, TrendingDown, Banknote, Plus, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import Link from 'next/link';
 import { format, subMonths } from 'date-fns';
 import { endOfMonth } from '@/lib/utils';
@@ -136,7 +136,7 @@ export default function FuelDashboardPage() {
           prefix="$"
           change={stats.costChange}
           changeLabel="vs last month"
-          icon={<DollarSign className="h-4 w-4 text-blue-600" />}
+          icon={<Banknote className="h-4 w-4 text-blue-600" />}
           iconBg="bg-blue-50 dark:bg-blue-950/50"
           loading={loading}
         />

@@ -13,7 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Search, Plus, DollarSign } from 'lucide-react';
+import { Search, Plus, Banknote } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
 import { formatMoney } from '@/lib/utils';
@@ -217,7 +217,7 @@ export default function MyPurchaseRequestsPage() {
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-blue-50 dark:bg-blue-950/30 rounded-lg">
-                <DollarSign className="h-5 w-5 text-blue-600" />
+                <Banknote className="h-5 w-5 text-blue-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Total Requests</p>
@@ -230,7 +230,7 @@ export default function MyPurchaseRequestsPage() {
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-amber-50 dark:bg-amber-950/30 rounded-lg">
-                <DollarSign className="h-5 w-5 text-amber-600" />
+                <Banknote className="h-5 w-5 text-amber-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Pending</p>
@@ -243,7 +243,7 @@ export default function MyPurchaseRequestsPage() {
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-emerald-50 dark:bg-emerald-950/30 rounded-lg">
-                <DollarSign className="h-5 w-5 text-emerald-600" />
+                <Banknote className="h-5 w-5 text-emerald-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Approved</p>
@@ -256,7 +256,7 @@ export default function MyPurchaseRequestsPage() {
           <CardContent className="p-6">
             <div className="flex items-center gap-3">
               <div className="p-2 bg-purple-50 dark:bg-purple-950/30 rounded-lg">
-                <DollarSign className="h-5 w-5 text-purple-600" />
+                <Banknote className="h-5 w-5 text-purple-600" />
               </div>
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Total Spent</p>

@@ -21,11 +21,12 @@ type Plan = {
 };
 
 const PLANS: Plan[] = [
-  { id: 'starter', name: 'Starter', monthlyPriceNgn: null, users: 10, features: ['Core HR', 'Basic Finance', 'Email Support'] },
-  { id: 'professional', name: 'Professional', monthlyPriceNgn: null, users: 50, features: ['All Starter features', 'Full ERP Suite', 'Priority Support', 'API Access'] },
-  { id: 'enterprise', name: 'Enterprise', monthlyPriceNgn: null, users: null, features: ['All Professional features', 'Custom Integrations', 'Dedicated Account Manager', 'SLA Guarantee'] },
+  { id: 'starter', name: 'Starter', monthlyPriceNgn: 25000, users: 10, features: ['Core HR', 'Basic Finance', 'Email Support'] },
+  { id: 'professional', name: 'Professional', monthlyPriceNgn: 75000, users: 50, features: ['All Starter features', 'Full ERP Suite', 'Priority Support', 'API Access'] },
+  { id: 'enterprise', name: 'Enterprise', monthlyPriceNgn: 200000, users: null, features: ['All Professional features', 'Custom Integrations', 'Dedicated Account Manager', 'SLA Guarantee'] },
 ];
 
+// PLACEHOLDER prices (NGN per month) - replace with the real plan prices.
 const priceLabel = (plan: Plan | undefined) =>
   plan && plan.monthlyPriceNgn != null ? formatMoney(plan.monthlyPriceNgn, 'NGN') : 'To be confirmed';
 

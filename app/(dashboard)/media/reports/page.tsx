@@ -8,7 +8,7 @@ import KPICard from '@/components/common/KPICard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { BarChart3, Download, Megaphone, Video, Target, Users, Calendar, FileText, AlertTriangle, Shield, TrendingUp, DollarSign } from 'lucide-react';
+import { BarChart3, Download, Megaphone, Video, Target, Users, Calendar, FileText, AlertTriangle, Shield, TrendingUp, Banknote } from 'lucide-react';
 import { format } from 'date-fns';
 
 export default function MediaReportsPage() {
@@ -164,7 +164,7 @@ export default function MediaReportsPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KPICard title="Total Campaigns" value={reportData.totalCampaigns} icon={<Target className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Active Campaigns" value={reportData.activeCampaigns} icon={<TrendingUp className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
-        <KPICard title="Total Budget" value={`$${reportData.totalBudget.toLocaleString()}`} icon={<DollarSign className="h-4 w-4 text-violet-600" />} iconBg="bg-violet-50 dark:bg-violet-950/50" loading={loading} />
+        <KPICard title="Total Budget" value={`$${reportData.totalBudget.toLocaleString()}`} icon={<Banknote className="h-4 w-4 text-violet-600" />} iconBg="bg-violet-50 dark:bg-violet-950/50" loading={loading} />
         <KPICard title="Published Content" value={reportData.publishedContent} icon={<FileText className="h-4 w-4 text-pink-600" />} iconBg="bg-pink-50 dark:bg-pink-950/50" loading={loading} />
         <KPICard title="Total Assets" value={reportData.totalAssets} icon={<Video className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
         <KPICard title="Media Coverage" value={reportData.mediaCoverage} icon={<Megaphone className="h-4 w-4 text-cyan-600" />} iconBg="bg-cyan-50 dark:bg-cyan-950/50" loading={loading} />

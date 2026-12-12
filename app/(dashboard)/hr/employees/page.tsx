@@ -17,7 +17,7 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Users, Plus, Download, UserCheck, DollarSign, MoreHorizontal, Edit, Trash2, Eye } from 'lucide-react';
+import { Users, Plus, Download, UserCheck, Banknote, MoreHorizontal, Edit, Trash2, Eye } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { getInitials } from '@/lib/utils';
 import { useForm, Controller } from 'react-hook-form';
@@ -451,7 +451,7 @@ export default function EmployeesPage() {
         <KPICard title="Total Employees" value={employees.length} icon={<Users className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Active" value={active} change={3.2} changeLabel="this month" icon={<UserCheck className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
         <KPICard title="Full-Time" value={employees.filter(e => e.employment_type === 'full_time').length} icon={<Users className="h-4 w-4 text-violet-600" />} iconBg="bg-violet-50 dark:bg-violet-950/50" loading={loading} />
-        <KPICard title="Total Payroll" value={formatCurrency(totalPayroll, company?.currency)} icon={<DollarSign className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
+        <KPICard title="Total Payroll" value={formatCurrency(totalPayroll, company?.currency)} icon={<Banknote className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
       </div>
 
       <DataTable

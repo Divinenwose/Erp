@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Book, Settings, Users, DollarSign, Code, Puzzle, Shield, GitBranch, BarChart3, ArrowRight, Search, Zap } from "lucide-react";
+import { Book, Settings, Users, Banknote, Code, Puzzle, Shield, GitBranch, BarChart3, ArrowRight, Search, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Documentation — NexaERP",
@@ -34,7 +34,7 @@ const gettingStarted = [
 const docCategories = [
   { icon: Settings, title: "Setup & Configuration", desc: "Company settings, modules, currencies, and initial configuration.", href: "/docs/setup" },
   { icon: Users, title: "HR & People", desc: "Employees, payroll, leave management, and performance reviews.", href: "/docs/hr" },
-  { icon: DollarSign, title: "Finance & Accounting", desc: "General ledger, invoicing, bank reconciliation, and reporting.", href: "/docs/finance" },
+  { icon: Banknote, title: "Finance & Accounting", desc: "General ledger, invoicing, bank reconciliation, and reporting.", href: "/docs/finance" },
   { icon: Code, title: "API Reference", desc: "Full REST and GraphQL API documentation with code examples.", href: "/docs/api" },
   { icon: Puzzle, title: "Integrations", desc: "Connect NexaERP to your existing tools and third-party services.", href: "/docs/integrations" },
   { icon: Shield, title: "Security & Compliance", desc: "SSO, 2FA, audit logs, data residency, and compliance guides.", href: "/docs/security" },

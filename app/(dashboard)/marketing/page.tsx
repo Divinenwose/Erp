@@ -7,7 +7,7 @@ import PageHeader from '@/components/common/PageHeader';
 import KPICard from '@/components/common/KPICard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Megaphone, Target, FileText, Globe, Calendar, Users, DollarSign, TrendingUp, BarChart3 } from 'lucide-react';
+import { Megaphone, Target, FileText, Globe, Calendar, Users, Banknote, TrendingUp, BarChart3 } from 'lucide-react';
 import Link from 'next/link';
 
 export default function MarketingOverviewPage() {
@@ -97,7 +97,7 @@ export default function MarketingOverviewPage() {
         <KPICard title="Active Campaigns" value={stats.activeCampaigns} icon={<Target className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Total Leads" value={stats.totalLeads} icon={<Users className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
         <KPICard title="Upcoming Events" value={stats.upcomingEvents} icon={<Calendar className="h-4 w-4 text-violet-600" />} iconBg="bg-violet-50 dark:bg-violet-950/50" loading={loading} />
-        <KPICard title="Monthly Spend" value={`$${stats.monthlySpend.toLocaleString()}`} icon={<DollarSign className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
+        <KPICard title="Monthly Spend" value={`$${stats.monthlySpend.toLocaleString()}`} icon={<Banknote className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
         <KPICard title="Published Content" value={stats.publishedContent} icon={<FileText className="h-4 w-4 text-pink-600" />} iconBg="bg-pink-50 dark:bg-pink-950/50" loading={loading} />
         <KPICard title="Pending Approvals" value={stats.pendingApprovals} icon={<TrendingUp className="h-4 w-4 text-orange-600" />} iconBg="bg-orange-50 dark:bg-orange-950/50" loading={loading} />
       </div>

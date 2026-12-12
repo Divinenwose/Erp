@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Globe, DollarSign, Heart, BookOpen, TrendingUp, Clock, Briefcase, MapPin, ArrowRight } from "lucide-react";
+import { Globe, Banknote, Heart, BookOpen, TrendingUp, Clock, Briefcase, MapPin, ArrowRight } from "lucide-react";
 import CTASection from "@/components/marketing/sections/CTA";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const perks = [
   { icon: Globe, title: "Remote-first", desc: "Work from anywhere. We have team members in 18 countries." },
-  { icon: DollarSign, title: "Competitive salary", desc: "Top-of-market compensation benchmarked annually." },
+  { icon: Banknote, title: "Competitive salary", desc: "Top-of-market compensation benchmarked annually." },
   { icon: Heart, title: "Health insurance", desc: "Full medical, dental, and vision for you and your family." },
   { icon: BookOpen, title: "Learning budget", desc: "$2,000/year for courses, books, and conferences." },
   { icon: TrendingUp, title: "Stock options", desc: "Meaningful equity in a fast-growing company." },

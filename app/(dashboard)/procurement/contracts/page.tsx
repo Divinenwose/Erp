@@ -1,12 +1,15 @@
 'use client';
 
+import { useAuth } from '@/contexts/AuthContext';
+import { formatMoney } from '@/lib/utils';
 import PageHeader from '@/components/common/PageHeader';
 import KPICard from '@/components/common/KPICard';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { FileText, AlertTriangle, DollarSign, RefreshCw, Plus, Download } from 'lucide-react';
+import { FileText, AlertTriangle, Banknote, RefreshCw, Plus, Download } from 'lucide-react';
 
 export default function ContractsPage() {
+  const { company } = useAuth();
   return (
     <div className="space-y-6">
       <PageHeader
@@ -33,8 +36,8 @@ export default function ContractsPage() {
         />
         <KPICard
           title="Total Value"
-          value="$0"
-          icon={<DollarSign className="h-4 w-4 text-emerald-600" />}
+          value={formatMoney(0, company?.currency)}
+          icon={<Banknote className="h-4 w-4 text-emerald-600" />}
           iconBg="bg-emerald-50 dark:bg-emerald-950/50"
         />
         <KPICard

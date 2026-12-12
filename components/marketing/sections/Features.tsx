@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { ArrowRight, Users, DollarSign, ShoppingCart, Package, Target, FolderKanban, Building2, Car, Headphones, BarChart3, Sparkles, Wrench, Shield, BookOpen, CheckSquare } from 'lucide-react';
+import { ArrowRight, Users, Banknote, ShoppingCart, Package, Target, FolderKanban, Building2, Car, Headphones, BarChart3, Sparkles, Wrench, Shield, BookOpen, CheckSquare } from 'lucide-react';
 
 const features = [
   { icon: Users, title: 'Human Resources', desc: 'Complete HRMS with recruitment, attendance, payroll, and performance management.', color: 'from-blue-500/20 to-blue-600/10', iconColor: 'text-blue-400', border: 'border-blue-500/20' },
-  { icon: DollarSign, title: 'Finance & Accounting', desc: 'General ledger, invoicing, budgets, AP/AR, and real-time financial reporting.', color: 'from-emerald-500/20 to-emerald-600/10', iconColor: 'text-emerald-400', border: 'border-emerald-500/20' },
+  { icon: Banknote, title: 'Finance & Accounting', desc: 'General ledger, invoicing, budgets, AP/AR, and real-time financial reporting.', color: 'from-emerald-500/20 to-emerald-600/10', iconColor: 'text-emerald-400', border: 'border-emerald-500/20' },
   { icon: ShoppingCart, title: 'Procurement', desc: 'Streamline purchasing with vendor management, POs, and approval workflows.', color: 'from-violet-500/20 to-violet-600/10', iconColor: 'text-violet-400', border: 'border-violet-500/20' },
   { icon: Target, title: 'CRM & Sales', desc: 'Track leads through your pipeline, manage customers, and forecast revenue.', color: 'from-amber-500/20 to-amber-600/10', iconColor: 'text-amber-400', border: 'border-amber-500/20' },
   { icon: Package, title: 'Inventory & Warehouse', desc: 'Multi-warehouse inventory with barcode support and real-time stock tracking.', color: 'from-orange-500/20 to-orange-600/10', iconColor: 'text-orange-400', border: 'border-orange-500/20' },

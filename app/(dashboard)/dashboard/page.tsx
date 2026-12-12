@@ -14,7 +14,7 @@ import {
   XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
 import {
-  Users, DollarSign, ShoppingCart,
+  Users, Banknote, ShoppingCart,
   FileText, CheckCircle2, Clock, Building2, FolderKanban, Target,
   Activity, ArrowUpRight, RefreshCw
 } from 'lucide-react';
@@ -438,7 +438,7 @@ export default function DashboardPage() {
 
       {/* Primary KPIs — each card only shown if the viewer has the underlying permission */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {canFinance && <KPICard title="Total Revenue (YTD)" value={financeDataError ? 'Unavailable' : formatCurrency(stats.totalRevenue, company?.currency)} icon={<DollarSign className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />}
+        {canFinance && <KPICard title="Total Revenue (YTD)" value={financeDataError ? 'Unavailable' : formatCurrency(stats.totalRevenue, company?.currency)} icon={<Banknote className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />}
         {canHR && <KPICard title="Active Employees" value={stats.employees} icon={<Users className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />}
         {canCRM && <KPICard title="Active Customers" value={stats.customers} icon={<Building2 className="h-4 w-4 text-violet-600" />} iconBg="bg-violet-50 dark:bg-violet-950/50" loading={loading} />}
         {canProjects && <KPICard title="Active Projects" value={stats.projects} icon={<FolderKanban className="h-4 w-4 text-orange-600" />} iconBg="bg-orange-50 dark:bg-orange-950/50" loading={loading} />}

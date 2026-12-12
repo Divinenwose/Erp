@@ -7,7 +7,7 @@ import PageHeader from '@/components/common/PageHeader';
 import KPICard from '@/components/common/KPICard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { DollarSign, FileText, TrendingUp, TrendingDown, CreditCard, PieChart, Database, BarChart3, Wallet, Building2, Receipt, Calculator, FileCheck, AlertCircle, Calendar } from 'lucide-react';
+import { Banknote, FileText, TrendingUp, TrendingDown, CreditCard, PieChart, Database, BarChart3, Wallet, Building2, Receipt, Calculator, FileCheck, AlertCircle, Calendar } from 'lucide-react';
 import Link from 'next/link';
 import { formatCurrency } from '@/lib/utils';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -140,7 +140,7 @@ export default function FinanceOverviewPage() {
       </PageHeader>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {canInvoices && <KPICard title="Total Revenue" value={formatCurrency(kpis.totalRevenue, company?.currency)} icon={<DollarSign className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />}
+        {canInvoices && <KPICard title="Total Revenue" value={formatCurrency(kpis.totalRevenue, company?.currency)} icon={<Banknote className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />}
         {canExpenses && <KPICard title="Total Expenses" value={formatCurrency(kpis.totalExpenses, company?.currency)} icon={<TrendingDown className="h-4 w-4 text-red-600" />} iconBg="bg-red-50 dark:bg-red-950/50" loading={loading} />}
         {canInvoices && canExpenses && <KPICard title="Net Profit" value={formatCurrency(kpis.netProfit, company?.currency)} icon={<TrendingUp className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />}
         {canReceivables && <KPICard title="Outstanding AR" value={formatCurrency(kpis.outstandingAR, company?.currency)} icon={<CreditCard className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />}

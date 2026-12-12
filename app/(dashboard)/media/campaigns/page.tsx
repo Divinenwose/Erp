@@ -14,7 +14,7 @@ import { Label } from '@/components/ui/label';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Target, Plus, Edit, Trash2, CheckCircle, Clock, DollarSign } from 'lucide-react';
+import { Target, Plus, Edit, Trash2, CheckCircle, Clock, Banknote } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import StatusBadge from '@/components/common/StatusBadge';
 import { useForm, Controller } from 'react-hook-form';
@@ -440,7 +440,7 @@ export default function MediaCampaignsPage() {
         <KPICard title="Active" value={stats.active} icon={<Target className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
         <KPICard title="Planned" value={stats.planned} icon={<Clock className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Completed" value={stats.completed} icon={<CheckCircle className="h-4 w-4 text-violet-600" />} iconBg="bg-violet-50 dark:bg-violet-950/50" loading={loading} />
-        <KPICard title="Total Budget" value={`$${stats.totalBudget.toLocaleString()}`} icon={<DollarSign className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
+        <KPICard title="Total Budget" value={`$${stats.totalBudget.toLocaleString()}`} icon={<Banknote className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />
       </div>
 
       <DataTable

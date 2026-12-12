@@ -7,7 +7,7 @@ import PageHeader from '@/components/common/PageHeader';
 import KPICard from '@/components/common/KPICard';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { ShoppingCart, Building2, Clipboard, FileText, TrendingDown, CheckCircle2, Package, DollarSign } from 'lucide-react';
+import { ShoppingCart, Building2, Clipboard, FileText, TrendingDown, CheckCircle2, Package, Banknote } from 'lucide-react';
 import Link from 'next/link';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -37,7 +37,7 @@ export default function ProcurementOverviewPage() {
     { title: 'Purchase Requests', description: 'Internal requests', icon: Clipboard, href: '/procurement/requests', color: 'bg-amber-50 dark:bg-amber-950/30', iconColor: 'text-amber-600', permission: 'procurement.requests.view' },
     { title: 'Purchase Orders', description: 'Formal POs to vendors', icon: ShoppingCart, href: '/procurement/orders', color: 'bg-emerald-50 dark:bg-emerald-950/30', iconColor: 'text-emerald-600', permission: 'procurement.orders.view' },
     { title: 'Goods Received Notes', description: 'Delivery verification', icon: Package, href: '/procurement/grn', color: 'bg-orange-50 dark:bg-orange-950/30', iconColor: 'text-orange-600', permission: 'procurement.grn.view' },
-    { title: 'Invoice Verification', description: 'PO & GRN matching', icon: DollarSign, href: '/procurement/invoice-verification', color: 'bg-violet-50 dark:bg-violet-950/30', iconColor: 'text-violet-600', permission: 'procurement.invoice_verification.view' },
+    { title: 'Invoice Verification', description: 'PO & GRN matching', icon: Banknote, href: '/procurement/invoice-verification', color: 'bg-violet-50 dark:bg-violet-950/30', iconColor: 'text-violet-600', permission: 'procurement.invoice_verification.view' },
     { title: 'Replenishment', description: 'Stock requests', icon: FileText, href: '/procurement/replenishment', color: 'bg-cyan-50 dark:bg-cyan-950/30', iconColor: 'text-cyan-600', permission: 'procurement.replenishment.view' },
     { title: 'Supplier Performance', description: 'Vendor metrics', icon: TrendingDown, href: '/procurement/supplier-performance', color: 'bg-rose-50 dark:bg-rose-950/30', iconColor: 'text-rose-600', permission: 'procurement.supplier_performance.view' },
     { title: 'Buying Activities', description: 'Daily activities', icon: CheckCircle2, href: '/procurement/buying-activities', color: 'bg-indigo-50 dark:bg-indigo-950/30', iconColor: 'text-indigo-600', permission: 'procurement.buying_activities.view' },

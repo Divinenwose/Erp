@@ -19,7 +19,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-import { Target, Plus, Search, TrendingUp, Users, DollarSign, Award, MoreHorizontal, Edit, Trash2, Eye, Send, Check, X, Download } from 'lucide-react';
+import { Target, Plus, Search, TrendingUp, Users, Banknote, Award, MoreHorizontal, Edit, Trash2, Eye, Send, Check, X, Download } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Badge } from '@/components/ui/badge';
 import { useForm, Controller } from 'react-hook-form';

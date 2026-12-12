@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/contexts/AuthContext';
-import { formatDate } from '@/lib/utils';
+import { formatDate, endOfMonth } from '@/lib/utils';
 import PageHeader from '@/components/common/PageHeader';
 import ExcelExportButton from '@/components/common/ExcelExportButton';
 import KPICard from '@/components/common/KPICard';
@@ -28,10 +28,10 @@ export default function AttendanceReportPage() {
     setLoading(true);
     const { data } = await supabase
       .from('attendance_records')
-      .select('*, profiles(first_name, last_name), departments(name), branches(name)')
+      .select('*, employees(first_name, last_name), departments(name), branches(name)')
       .eq('company_id', company.id)
       .gte('attendance_date', `${selectedMonth}-01`)
-      .lte('attendance_date', `${selectedMonth}-31`)
+      .lte('attendance_date', endOfMonth(selectedMonth))
       .order('attendance_date', { ascending: false });
     setRecords(data ?? []);
     setLoading(false);
@@ -39,7 +39,7 @@ export default function AttendanceReportPage() {
 
   const exportCSV = () => {
     const headers = ['Date', 'Employee', 'Department', 'Branch', 'Status', 'Clock In', 'Clock Out'];
-    const rows = records.map(r => [r.attendance_date, r.profiles ? `${r.profiles.first_name} ${r.profiles.last_name}` : '', r.departments?.name || '', r.branches?.name || '', r.status, r.clock_in_time || '', r.clock_out_time || '']);
+    const rows = records.map(r => [r.attendance_date, r.employees ? `${r.employees.first_name} ${r.employees.last_name}` : '', r.departments?.name || '', r.branches?.name || '', r.status, r.clock_in_time || '', r.clock_out_time || '']);
     const csv = [headers.join(','), ...rows.map(row => row.map(c => `"${c || ''}"`).join(','))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv' });
     const a = document.createElement('a');
@@ -55,7 +55,7 @@ export default function AttendanceReportPage() {
 
   const columns: Column[] = [
     { key: 'date', header: 'Date', cell: (r: any) => formatDate(r.attendance_date) },
-    { key: 'employee', header: 'Employee', cell: (r: any) => r.profiles ? `${r.profiles.first_name} ${r.profiles.last_name}` : '-' },
+    { key: 'employee', header: 'Employee', cell: (r: any) => r.employees ? `${r.employees.first_name} ${r.employees.last_name}` : '-' },
     { key: 'department', header: 'Department', cell: (r: any) => r.departments?.name ?? '-' },
     { key: 'status', header: 'Status', cell: (r: any) => <StatusBadge status={r.status} /> },
     { key: 'clock_in_time', header: 'Clock In' },

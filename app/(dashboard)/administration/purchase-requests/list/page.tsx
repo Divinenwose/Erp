@@ -16,6 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Search, Plus, Download, DollarSign } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { formatMoney, endOfMonth } from '@/lib/utils';
 
 export default function PurchaseRequestsListPage() {
   const { company, user: currentUser } = useAuth();
@@ -67,7 +68,7 @@ export default function PurchaseRequestsListPage() {
       .eq('company_id', company.id);
 
     if (selectedMonth) {
-      query = query.gte('required_date', `${selectedMonth}-01`).lte('required_date', `${selectedMonth}-31`);
+      query = query.gte('required_date', `${selectedMonth}-01`).lte('required_date', endOfMonth(selectedMonth));
     }
     if (selectedStatus) {
       query = query.eq('status', selectedStatus);
@@ -157,7 +158,7 @@ export default function PurchaseRequestsListPage() {
 
     // Create approval record
     if (actionType.includes('approve')) {
-      await supabase.from('request_approvals').insert({
+      const { error: approvalError } = await supabase.from('request_approvals').insert({
         company_id: company.id,
         request_id: selectedRequest.id,
         request_type: 'purchase_request',
@@ -166,6 +167,9 @@ export default function PurchaseRequestsListPage() {
         comments: actionNotes,
         approved_at: new Date().toISOString(),
       });
+      if (approvalError) {
+        toast.error('Request updated, but the approval record could not be saved');
+      }
     }
 
     setActionNotes('');
@@ -284,7 +288,7 @@ export default function PurchaseRequestsListPage() {
     requester: item.employees ? `${item.employees.first_name} ${item.employees.last_name}` : '-',
     department: item.departments?.name || '-',
     description: item.title || '-',
-    amount: item.estimated_cost ? `$${item.estimated_cost.toFixed(2)}` : '-',
+    amount: item.estimated_cost ? formatMoney(item.estimated_cost, company?.currency) : '-',
     requestedDate: item.required_date ? format(new Date(item.required_date), 'MMM dd, yyyy') : '-',
     status: getStatusBadge(item.status),
     actions: (

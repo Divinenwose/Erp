@@ -48,7 +48,7 @@ export default function ClockInOutPage() {
           .from('employees')
           .select('*, departments(name)')
           .eq('company_id', company.id)
-          .eq('status', 'active'),
+          .eq('employment_status', 'active'),
         supabase
           .from('departments')
           .select('*')
@@ -112,11 +112,15 @@ export default function ClockInOutPage() {
 
     try {
       const now = new Date();
+      const existing = attendanceData.find(a => a.id === recordId);
+      const workingHours = existing?.clock_in_time
+        ? Math.max(0, Math.round(((now.getTime() - new Date(existing.clock_in_time).getTime()) / 3600000) * 100) / 100)
+        : null;
       const { error } = await supabase
         .from('attendance_records')
         .update({
           clock_out_time: now.toISOString(),
-          status: 'present',
+          working_hours: workingHours,
         })
         .eq('id', recordId);
 

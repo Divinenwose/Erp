@@ -16,6 +16,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Search, CheckCircle, XCircle, AlertTriangle, Clock } from 'lucide-react';
 import { format, subDays } from 'date-fns';
 import { toast } from 'sonner';
+import { formatMoney } from '@/lib/utils';
 
 export default function PurchaseRequestsApprovalsPage() {
   const { company, user: currentUser } = useAuth();
@@ -120,7 +121,7 @@ export default function PurchaseRequestsApprovalsPage() {
     requester: item.employees ? `${item.employees.first_name} ${item.employees.last_name}` : '-',
     department: item.departments?.name || '-',
     description: item.title || '-',
-    amount: item.estimated_cost ? `$${item.estimated_cost.toFixed(2)}` : '-',
+    amount: item.estimated_cost ? formatMoney(item.estimated_cost, company?.currency) : '-',
     urgency: getPriorityBadge(item.priority),
     requestedDate: item.required_date ? format(new Date(item.required_date), 'MMM dd, yyyy') : '-',
     actions: (
@@ -142,7 +143,7 @@ export default function PurchaseRequestsApprovalsPage() {
                 <p><strong>Requester:</strong> {item.employees ? `${item.employees.first_name} ${item.employees.last_name}` : '-'}</p>
                 <p><strong>Department:</strong> {item.departments?.name || '-'}</p>
                 <p><strong>Description:</strong> {item.title}</p>
-                <p><strong>Amount:</strong> {item.estimated_cost ? `$${item.estimated_cost.toFixed(2)}` : '-'}</p>
+                <p><strong>Amount:</strong> {item.estimated_cost ? formatMoney(item.estimated_cost, company?.currency) : '-'}</p>
                 <p><strong>Justification:</strong> {item.justification || '-'}</p>
               </div>
             </div>

@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { AlertTriangle, Package, DollarSign, Building2, RefreshCw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import StatusBadge from '@/components/common/StatusBadge';
+import { formatMoney } from '@/lib/utils';
 
 export default function LowStockPage() {
   const { company } = useAuth();
@@ -167,7 +168,7 @@ export default function LowStockPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KPICard title="Low Stock Items" value={inventory.length} icon={<AlertTriangle className="h-4 w-4 text-orange-600" />} iconBg="bg-orange-50 dark:bg-orange-950/50" loading={loading} />
         <KPICard title="Total Shortage" value={`${totalShortage} units`} icon={<Package className="h-4 w-4 text-red-600" />} iconBg="bg-red-50 dark:bg-red-950/50" loading={loading} />
-        <KPICard title="Reorder Cost" value={`$${reorderCost.toFixed(2)}`} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Reorder Cost" value={formatMoney(reorderCost, company?.currency)} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
       </div>
 
       <DataTable

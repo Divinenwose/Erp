@@ -24,6 +24,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
 import { useRealtimeTable } from '@/lib/use-realtime-table';
+import { formatMoney } from '@/lib/utils';
 
 const providerSchema = z.object({
   name: z.string().min(1, 'Required'),
@@ -441,7 +442,7 @@ export default function InternetProvidersPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <KPICard title="Total Providers" value={providers.length} icon={<Globe className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
         <KPICard title="Active" value={active} icon={<Zap className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />
-        <KPICard title="Monthly Cost" value={`$${totalMonthlyCost.toFixed(2)}`} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
+        <KPICard title="Monthly Cost" value={formatMoney(totalMonthlyCost, company?.currency)} icon={<DollarSign className="h-4 w-4 text-blue-600" />} iconBg="bg-blue-50 dark:bg-blue-950/50" loading={loading} />
       </div>
 
       <DataTable

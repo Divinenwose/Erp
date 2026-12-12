@@ -101,7 +101,7 @@ export default function ArchivePage() {
       document_date: data.document_date || null,
       retention_date: data.retention_date || null,
       location: data.location,
-      branch_id: data.branch_id,
+      branch_id: data.branch_id || null,
       notes: data.notes,
     };
 

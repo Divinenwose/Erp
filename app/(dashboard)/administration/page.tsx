@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import { format, subMonths, isToday } from 'date-fns';
+import { formatMoney, endOfMonth } from '@/lib/utils';
 
 /**
  * Which Administration sections have a reliable, verified Supabase data
@@ -96,7 +97,7 @@ export default function AdministrationOverviewPage() {
         canFleet ? supabase.from('vehicles').select('id', { count: 'exact', head: true }).eq('company_id', id).eq('status', 'active') : Promise.resolve({ count: null } as any),
         canAttendance ? supabase.from('employees').select('id', { count: 'exact', head: true }).eq('company_id', id).eq('employment_status', 'active') : Promise.resolve({ count: null } as any),
         canAttendance ? supabase.from('attendance_records').select('id', { count: 'exact', head: true }).eq('company_id', id).eq('attendance_date', today).in('status', ['present', 'late']) : Promise.resolve({ count: null } as any),
-        canFuel ? supabase.from('fuel_records').select('cost').eq('company_id', id).gte('fuel_date', `${currentMonth}-01`).lte('fuel_date', `${currentMonth}-31`) : Promise.resolve({ data: null } as any),
+        canFuel ? supabase.from('fuel_records').select('cost').eq('company_id', id).gte('fuel_date', `${currentMonth}-01`).lte('fuel_date', endOfMonth(currentMonth)) : Promise.resolve({ data: null } as any),
         canDrivers ? supabase.from('drivers').select('id', { count: 'exact', head: true }).eq('company_id', id) : Promise.resolve({ count: null } as any),
         canPurchaseRequests ? supabase.from('purchase_requests').select('id', { count: 'exact', head: true }).eq('company_id', id).eq('status', 'pending') : Promise.resolve({ count: null } as any),
         canMeetings ? supabase.from('meetings').select('id', { count: 'exact', head: true }).eq('company_id', id).gte('date', today).lte('date', format(new Date(Date.now() + 7 * 86400000), 'yyyy-MM-dd')) : Promise.resolve({ count: null } as any),
@@ -152,7 +153,7 @@ export default function AdministrationOverviewPage() {
       case 'Assets': return canAssets && stats.assets != null ? `${stats.assets} assets` : null;
       case 'Fleet': return canFleet && stats.fleet != null ? `${stats.fleet} vehicles` : null;
       case 'Staff Attendance': return canAttendance && stats.presentToday != null ? `${stats.presentToday}/${stats.totalEmployees ?? '—'} present` : null;
-      case 'Fuel Management': return canFuel && stats.fuelCost != null ? `$${stats.fuelCost.toFixed(0)} this month` : null;
+      case 'Fuel Management': return canFuel && stats.fuelCost != null ? `${formatMoney(stats.fuelCost, company?.currency)} this month` : null;
       case 'Drivers': return canDrivers && stats.drivers != null ? `${stats.drivers} drivers` : null;
       case 'Purchase Requests': return canPurchaseRequests && stats.pendingRequests != null ? `${stats.pendingRequests} pending` : null;
       case 'Meetings': return canMeetings && stats.upcomingMeetings != null ? `${stats.upcomingMeetings} upcoming` : null;
@@ -198,7 +199,7 @@ export default function AdministrationOverviewPage() {
           {canAttendance && <KPICard title="Present Today" value={loading ? 0 : (stats.presentToday ?? 0)} icon={<Users className="h-4 w-4 text-purple-600" />} iconBg="bg-purple-50 dark:bg-purple-950/50" loading={loading} />}
           {canPurchaseRequests && <KPICard title="Pending Requests" value={loading ? 0 : (stats.pendingRequests ?? 0)} icon={<Clipboard className="h-4 w-4 text-rose-600" />} iconBg="bg-rose-50 dark:bg-rose-950/50" loading={loading} />}
           {canDrivers && <KPICard title="Drivers" value={loading ? 0 : (stats.drivers ?? 0)} icon={<Car className="h-4 w-4 text-cyan-600" />} iconBg="bg-cyan-50 dark:bg-cyan-950/50" loading={loading} />}
-          {canFuel && <KPICard title="Fuel This Month" value={loading ? 0 : `$${(stats.fuelCost ?? 0).toFixed(0)}`} icon={<Fuel className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />}
+          {canFuel && <KPICard title="Fuel This Month" value={loading ? 0 : formatMoney((stats.fuelCost ?? 0), company?.currency)} icon={<Fuel className="h-4 w-4 text-amber-600" />} iconBg="bg-amber-50 dark:bg-amber-950/50" loading={loading} />}
           {canMeetings && <KPICard title="Upcoming Meetings" value={loading ? 0 : (stats.upcomingMeetings ?? 0)} icon={<Clock className="h-4 w-4 text-indigo-600" />} iconBg="bg-indigo-50 dark:bg-indigo-950/50" loading={loading} />}
           {canApprovals && <KPICard title="Pending Approvals" value={loading ? 0 : (stats.pendingApprovals ?? 0)} icon={<CheckCircle2 className="h-4 w-4 text-emerald-600" />} iconBg="bg-emerald-50 dark:bg-emerald-950/50" loading={loading} />}
         </div>

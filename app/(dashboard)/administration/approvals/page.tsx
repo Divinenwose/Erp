@@ -17,6 +17,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { CheckCircle, XCircle, Clock, AlertCircle, FileText } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { formatMoney } from '@/lib/utils';
 
 export default function ApprovalsPage() {
   const { company, user } = useAuth();
@@ -168,7 +169,7 @@ export default function ApprovalsPage() {
     stage: approval.approval_stages?.stage_name || '-',
     submittedDate: approval.created_at ? format(new Date(approval.created_at), 'MMM dd, yyyy') : '-',
     amount: approval.purchase_requests?.estimated_cost 
-      ? `$${approval.purchase_requests.estimated_cost.toFixed(2)}` 
+      ? formatMoney(approval.purchase_requests.estimated_cost, company?.currency) 
       : '-',
     status: getStatusBadge(approval.status),
     actions: (

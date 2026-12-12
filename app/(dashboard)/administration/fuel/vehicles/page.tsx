@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Search, Download, Car, TrendingUp, DollarSign, Fuel } from 'lucide-react';
 import { format } from 'date-fns';
+import { formatMoney, endOfMonth } from '@/lib/utils';
 
 export default function FuelVehiclesPage() {
   const { company } = useAuth();
@@ -41,7 +42,7 @@ export default function FuelVehiclesPage() {
       .select('*, vehicles(plate_number)')
       .eq('company_id', company.id)
       .gte('fuel_date', `${selectedMonth}-01`)
-      .lte('fuel_date', `${selectedMonth}-31`);
+      .lte('fuel_date', endOfMonth(selectedMonth));
 
     const vehicleMap = new Map();
     (fuelRecords || []).forEach((record) => {
@@ -84,7 +85,7 @@ export default function FuelVehiclesPage() {
 
   const formattedData = filteredData.map((item) => ({
     ...item,
-    totalCost: `$${item.totalCost.toFixed(2)}`,
+    totalCost: formatMoney(item.totalCost, company?.currency),
   }));
 
   return (

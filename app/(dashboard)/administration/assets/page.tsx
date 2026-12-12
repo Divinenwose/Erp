@@ -139,12 +139,17 @@ export default function AssetsPage() {
 
     // Update asset if status changed
     if (new_status !== previous_status) {
-      await supabase.from('assets').update({ 
+      const { error: updateError } = await supabase.from('assets').update({ 
         status: new_status,
         location: data.new_location || selectedAsset.location,
         department_id: data.department_id,
         branch_id: data.branch_id,
       }).eq('id', selectedAsset.id);
+      if (updateError) {
+        toast.error('Event recorded, but the asset itself could not be updated. Please check its status.');
+        load();
+        return;
+      }
     }
 
     toast.success('Lifecycle event recorded');

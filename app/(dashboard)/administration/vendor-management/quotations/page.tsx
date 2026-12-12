@@ -17,6 +17,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Search, Plus, DollarSign, CheckCircle, Clock } from 'lucide-react';
 import { format } from 'date-fns';
 import { toast } from 'sonner';
+import { formatMoney } from '@/lib/utils';
 
 export default function VendorQuotationsPage() {
   const { company } = useAuth();
@@ -170,7 +171,7 @@ export default function VendorQuotationsPage() {
     quotationNumber: item.quotation_number || '-',
     vendor: item.vendors?.name || '-',
     description: item.description,
-    amount: `$${(item.amount || 0).toFixed(2)}`,
+    amount: formatMoney((item.amount || 0), company?.currency),
     validUntil: item.valid_until ? format(new Date(item.valid_until), 'MMM dd, yyyy') : '-',
     status: getStatusBadge(effectiveStatus(item)),
     actions: (
@@ -292,7 +293,7 @@ export default function VendorQuotationsPage() {
               </div>
               <div>
                 <p className="text-sm text-gray-600 dark:text-gray-400">Approved Value</p>
-                <p className="text-2xl font-bold">{loading ? '—' : `$${totalValue.toLocaleString()}`}</p>
+                <p className="text-2xl font-bold">{loading ? '—' : formatMoney(totalValue, company?.currency)}</p>
               </div>
             </div>
           </CardContent>

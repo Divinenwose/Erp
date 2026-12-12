@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Download, FileText, Calendar, TrendingUp, DollarSign } from 'lucide-react';
 import { format } from 'date-fns';
 import { exportExcel } from '@/lib/excel-export';
+import { endOfMonthTs } from '@/lib/utils';
 
 export default function PurchaseRequestsReportsPage() {
   const { company } = useAuth();
@@ -29,7 +30,7 @@ export default function PurchaseRequestsReportsPage() {
         .select('*, employees:requested_by(first_name, last_name, employee_number), departments(name)')
         .eq('company_id', company.id)
         .gte('created_at', `${selectedMonth}-01`)
-        .lte('created_at', `${selectedMonth}-31`);
+        .lte('created_at', endOfMonthTs(selectedMonth));
       const rows = data ?? [];
       setRequests(rows);
       setSummary({

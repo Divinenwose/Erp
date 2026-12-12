@@ -60,18 +60,8 @@ export default function LeavePage() {
       canViewBalances ? supabase.from('leave_balances').select('*').eq('company_id', company.id) : Promise.resolve({ data: [] } as any),
     ]);
     setRequests(req.data ?? []);
-    if (!types.data?.length) {
-      await supabase.from('leave_types').insert([
-        { company_id: company.id, name: 'Annual Leave', code: 'AL', days_per_year: 20, color: '#3B82F6' },
-        { company_id: company.id, name: 'Sick Leave', code: 'SL', days_per_year: 10, color: '#EF4444' },
-        { company_id: company.id, name: 'Personal Leave', code: 'PL', days_per_year: 5, color: '#8B5CF6' },
-        { company_id: company.id, name: 'Maternity Leave', code: 'ML', days_per_year: 90, color: '#F59E0B' },
-      ]);
-      const { data: newTypes } = await supabase.from('leave_types').select('*').eq('company_id', company.id);
-      setLeaveTypes(newTypes ?? []);
-    } else {
-      setLeaveTypes(types.data);
-    }
+    if (types.error) toast.error('Unable to load leave types');
+    setLeaveTypes(types.data ?? []);
     setEmployees(emps.data ?? []);
     setBalances(bal.data ?? []);
     setLoading(false);

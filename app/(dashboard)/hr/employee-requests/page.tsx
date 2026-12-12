@@ -230,12 +230,26 @@ export default function EmployeeRequestsPage() {
       if (request.new_job_title) empUpdate.job_title = request.new_job_title;
       if (request.new_salary != null) empUpdate.salary = request.new_salary;
 
+      const revertRequest = async (message: string) => {
+        await supabase.from('employee_requests').update({
+          status: 'pending',
+          decided_by: null,
+          decided_at: null,
+        }).eq('id', request.id);
+        toast.error(message);
+        loadAll();
+      };
+
       if (Object.keys(empUpdate).length > 0) {
-        await supabase.from('employees').update(empUpdate).eq('id', request.employee_id);
+        const { error: empError } = await supabase.from('employees').update(empUpdate).eq('id', request.employee_id);
+        if (empError) {
+          await revertRequest('Could not apply the change to the employee record, so the request is still pending.');
+          return;
+        }
       }
 
       // Preserve history — before/after captured from the request itself
-      await supabase.from('employee_employment_history').insert({
+      const { error: historyError } = await supabase.from('employee_employment_history').insert({
         company_id: company.id,
         employee_id: request.employee_id,
         event_type: request.request_type,
@@ -253,6 +267,10 @@ export default function EmployeeRequestsPage() {
         reason: request.reason,
         recorded_by: decidedBy,
       });
+      if (historyError) {
+        await revertRequest('The change was applied but the history entry could not be saved, so the request is still pending. Approve it again to retry.');
+        return;
+      }
 
       // Notify the employee, if their record is linked to a login account
       const { data: empRow } = await supabase.from('employees').select('user_id, first_name').eq('id', request.employee_id).maybeSingle();
